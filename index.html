@@ -1222,6 +1222,7 @@ function orientation(name,jd,T,moonDir){ // world -> body matrix; body x = prime
 const lerpLog=(a,b,s)=>Math.exp(mix(Math.log(a),Math.log(b),s));
 let trueScale=false, scaleMix=0;
 // AR: over=1 is the table-top layout (orbits pulled in, small planets drawn larger); arVis says how much of a body to show
+const AR_SIZE=.7; // planets and moons in AR, against their first AR size; the Sun, orbits and moon distances are not affected
 let inAR=false, over=0, arT=null, arVis=()=>1, arGo=null; const snug=()=>1-.5*over;
 const units=()=>({au:lerpLog(12,AU/KM.sun,scaleMix), earth:lerpLog(.30,KM.earth/KM.sun,scaleMix), moon:lerpLog(447,AU/KM.sun,scaleMix)});
 let U=units(), jd=Date.now()/864e5+2440587.5, now=null; const pos={}, rad={};
@@ -1232,7 +1233,7 @@ const spread=k=>HOST[k]==='earth'?U.moon:lerpLog((HOST[k]==='mars'?1:HOST[k]==='
 function place(){
   U=units(); now=solve(jd); pos.all=pos.belt=pos.sun=[0,0,0]; rad.all=rad.belt=rad.sun=1;
   for(const k of ORDER) rad[k]=lerpLog(SHOWN[k]||KM[k]/KM.earth*.30,KM[k]/KM.sun,scaleMix);
-  if(inAR){ for(const k of ORDER) rad[k]=Math.max(1e-5,Math.pow(rad[k],1-.3*over)*arVis(k)); rad.sun=Math.max(1e-5,arVis('sun')); }
+  if(inAR){ for(const k of ORDER) rad[k]=Math.max(1e-5,AR_SIZE*Math.pow(rad[k],1-.3*over)*arVis(k)); rad.sun=Math.max(1e-5,arVis('sun')); }
   for(const k of ORDER) if(!HOST[k]){ const v=toGL(now[k]), r=len(v); pos[k]=mul(v,far(r)/r); }
   for(const k in HOST) pos[k]=add(pos[HOST[k]],mul(toGL(now.rel[k]),spread(k)));
 }
@@ -1465,7 +1466,7 @@ let last=0,acc=0,frames=0,auto=true,before=0,uiT=0;
 const stats={fps:0,get auto(){return auto;},get scale(){return scale;},get size(){return [W,H];}};
 function advance(dt){ // everything that moves, by dt real seconds
   const s=dt*CONFIG.speed; time+=s; stepFlares(s);
-  const want=wantRate(); rate+=(want-rate)*(1-Math.exp(-dt*7)); if(Math.abs(want-rate)<Math.abs(want)*.002+1e-3) rate=want;
+  const want=wantRate(); rate+=(want-rate)*(1-Math.exp(-dt*7)); if(Math.abs(want-rate)<Math.abs(want)*.002+(paused?RATES[Math.abs(rateIx)][0]*.02:0)+1e-3) rate=want;
   jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ jd=clamp(jd,JD_MIN,JD_MAX); setPaused(true); }
   if(!still) spin+=clamp(rate/86400/25.38*2*Math.PI,-.12,.12)*dt; // the real 25-day turn, held back at high speeds so it stays watchable
   const aim=trueScale?1:0; if(scaleMix!==aim){ const o=homeDist(focus); scaleMix=still?aim:clamp(scaleMix+Math.sign(aim-scaleMix)*dt/2.2,0,1); place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; }
