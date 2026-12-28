@@ -64,8 +64,8 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   @media(pointer:fine) and (min-width:701px){#bodies button{min-height:36px}#bodies{padding:5px;gap:2px}#family button{min-height:32px;padding:0 9px}}
   @media(min-width:701px){#side{max-height:calc(100vh - 32px)}#panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;min-height:0}}
   @media(max-width:1680px) and (min-width:701px){#side{max-height:calc(100vh - 100px)}}
-  @media(max-width:1580px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
-  @media(max-width:1580px){#bar{width:max-content;flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
+  @media(max-width:1720px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
+  @media(max-width:1720px){#bar{width:max-content;flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
   @media(max-width:930px){#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 172px)}}
   @media(max-width:700px){
     #side{left:0;right:0;width:auto;top:max(8px,env(safe-area-inset-top));gap:8px}
@@ -117,7 +117,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-11" max="11" step="1" value="6" aria-label="Speed of time"></div>
   <button id="go" hidden>View in AR</button>
   <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="3000-12-31T23:59" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
-  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="voyager" type="checkbox">Voyagers</label><label><input id="bubble" type="checkbox">Sun’s bubble</label><div id="size"><span id="scaleNow">True scale 0%</span><input id="scale" type="range" min="0" max="100" step="1" value="0" aria-label="From easy to see to true scale" aria-valuetext="Easy to see, not to scale"></div></div>
+  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="voyager" type="checkbox">Voyagers</label><label><input id="bubble" type="checkbox">Sun’s bubble</label><label><input id="plane" type="checkbox">Galactic plane</label><div id="size"><span id="scaleNow">True scale 0%</span><input id="scale" type="range" min="0" max="100" step="1" value="0" aria-label="From easy to see to true scale" aria-valuetext="Easy to see, not to scale"></div></div>
 </div>
 <div id="hint">Drag to look around, right-drag to move the scene, scroll to zoom, click a planet to fly to it</div>
 <div id="ecl" class="ui" role="status"></div>
@@ -1268,7 +1268,7 @@ const KM={sun:695700,mercury:2439.7,venus:6051.8,earth:6371,moon:1737.4,mars:338
 const NAMES={sun:'Sun',mercury:'Mercury',venus:'Venus',earth:'Earth',moon:'Moon',mars:'Mars',phobos:'Phobos',deimos:'Deimos',ceres:'Ceres',vesta:'Vesta',jupiter:'Jupiter',io:'Io',europa:'Europa',ganymede:'Ganymede',callisto:'Callisto',saturn:'Saturn',mimas:'Mimas',enceladus:'Enceladus',tethys:'Tethys',dione:'Dione',rhea:'Rhea',titan:'Titan',iapetus:'Iapetus',uranus:'Uranus',miranda:'Miranda',ariel:'Ariel',umbriel:'Umbriel',titania:'Titania',oberon:'Oberon',neptune:'Neptune',proteus:'Proteus',triton:'Triton',pluto:'Pluto',charon:'Charon'};
 const ORDER=Object.keys(NAMES).slice(1), KINDS={saturn:6,uranus:7,neptune:8,titan:9,pluto:10,triton:10,mercury:0,venus:1,earth:2,moon:3,mars:5,jupiter:4,io:0,europa:0,ganymede:0,callisto:0,ceres:0};
 for(const k in SATS) KINDS[k]??=0;
-NAMES.voyager1='Voyager 1'; NAMES.voyager2='Voyager 2'; NAMES.bubble='Edge of the Sun’s bubble'; // spacecraft, kept apart from the bodies in ORDER
+NAMES.voyager1='Voyager 1'; NAMES.voyager2='Voyager 2'; NAMES.bubble='Edge of the Sun’s bubble'; NAMES.galaxy='Galaxy’s centre'; // spacecraft, kept apart from the bodies in ORDER
 const FLAT={jupiter:.06487,saturn:.09796,uranus:.0229,neptune:.0171}; // how squashed the fast spinners are
 const LUMPS={phobos:[1.17,1.03,.82],deimos:[1.26,.97,.82],vesta:[1.09,1.06,.85],proteus:[1.04,.99,.96]}; // shapes, relative to the mean radius
 const HOST={moon:'earth'}; for(const k in SATS) HOST[k]=SATS[k].of; // what each moon circles
@@ -1307,13 +1307,13 @@ function place(){
 // ---------- camera: orbits a body, flies between bodies ----------
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, wrap=a=>a-2*Math.PI*Math.round(a/(2*Math.PI));
 const fit=()=>Math.max(1,.95*Math.min(1.55,innerHeight/innerWidth*1.25));
-const homeDist=k=>k==='all'?Math.max(bubbleDist(),far(probeReach(.72+.5*scaleMix,34,150+90*scaleMix))*2.75*fit()):k==='belt'?far(3.1)*2.75*fit():k==='sun'?HOME_DIST:rad[k]*(VOYAGE[k]?3.1:k==='earth'?5.6:k==='saturn'?8.2:k==='uranus'?6.6:5.0);
+const homeDist=k=>k==='all'?Math.max(bubbleDist(),planeDist(),far(probeReach(.72+.5*scaleMix,34,150+90*scaleMix))*2.75*fit()):k==='belt'?far(3.1)*2.75*fit():k==='sun'?HOME_DIST:rad[k]*(VOYAGE[k]?3.1:k==='earth'?5.6:k==='saturn'?8.2:k==='uranus'?6.6:5.0);
 const cam={az:0,el:0,dist:HOME_DIST,tdist:HOME_DIST,vaz:0,vel:0,pan:[0,0,0],home:false}; // pan: how far the scene has been moved off centre
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let focus='sun', fly=null, spin=0, time=20, sunAz0=0, eyeDir=[0,0,1], follow=true;
 const sunAz=k=>Math.atan2(-pos[k][0],-pos[k][2]);
 const viewDist=k=>homeDist(k)*(showGrav&&!wide(k)&&k!=='sun'&&!VOYAGE[k]?1.9:1);
-const topDist=k=>{ if(!wide(k)) return viewDist(k); const T=tans(); return Math.max(k==='all'?bubbleDist():0,far(k==='all'?probeReach(1.5,42,260):3.4)/Math.min(T[0]*.9,T[1]*clamp(2*($('bar').getBoundingClientRect().top-10)/innerHeight-1,.35,.9))); }; // the whole of it, clear of the controls
+const topDist=k=>{ if(!wide(k)) return viewDist(k); const T=tans(); return Math.max(k==='all'?Math.max(bubbleDist(),planeDist()):0,far(k==='all'?probeReach(1.5,42,260):3.4)/Math.min(T[0]*.9,T[1]*clamp(2*($('bar').getBoundingClientRect().top-10)/innerHeight-1,.35,.9))); }; // the whole of it, clear of the controls
 const isTop=()=>(fly&&fly.turn?fly.el:cam.el)>1.35, restEl=k=>k==='all'?(probesOn().length?.24:.62):k==='belt'?.42:k==='sun'?.05:Math.max(showGrav?.42:0,k==='saturn'?.34:.16);
 function setTop(v){ hideHint(); const k=v&&focus==='sun'?'all':focus; goTo(k,k===focus?1.8:2.6,{az:cam.az,el:v?1.5:restEl(k),dist:v?topDist(k):viewDist(k)}); } // from the Sun, show the whole system
 function goTo(k,secs=2.6,view){ // view: which way to arrive, {az,el,dist}
@@ -1540,8 +1540,8 @@ const SKYN=Math.min(innerWidth,innerHeight)<600?512:1024, skyCube=gl.createTextu
     float grain=max(0.,n2(g*9.7)+n2(g*21.3+.4)*.8); c*=.90+.8*grain; float Y=dot(c,vec3(.3,.6,.1)); c*=pow(max(Y,1e-4),.45); c+=vec3(.004,.005,.008); o=vec4(sqrt(clamp(c*.42,0.,1.)),1.); }`);
   const fb=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.viewport(0,0,SKYN,SKYN); gl.disable(gl.BLEND); gl.useProgram(P.p); bindTex(0,gl.TEXTURE_3D,noiseTex); gl.uniform1i(P.u.uN,0);
   for(let i=0;i<6;i++){ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,skyCube,0); gl.uniform1i(P.u.uFace,i); tri(); } gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.deleteFramebuffer(fb); }
-const milkyP=program(FULL,`in vec2 uv; out vec4 o; uniform vec3 uR,uU,uF; uniform vec2 uTan; uniform mat3 uGal; uniform samplerCube uSky; uniform float uGain;
-void main(){ vec2 s=uv*2.-1.; vec3 c=texture(uSky,uGal*(uF+uR*s.x*uTan.x+uU*s.y*uTan.y)).rgb; o=vec4(c*c*uGain,0.); }`);
+const milkyP=program(FULL,`in vec2 uv; out vec4 o; uniform vec3 uR,uU,uF; uniform vec2 uTan; uniform mat3 uGal; uniform samplerCube uSky; uniform float uGain,uLine;
+void main(){ vec2 s=uv*2.-1.; vec3 c=texture(uSky,uGal*(uF+uR*s.x*uTan.x+uU*s.y*uTan.y)).rgb; c=c*c*uGain; if(uLine>.004){ vec3 g=normalize(uGal*(uF+uR*s.x*uTan.x+uU*s.y*uTan.y)); float f=fwidth(g.z), l=atan(g.y,g.x)*57.29578, on=smoothstep(.62,.5,abs(fract(l/1.5)-.5)*2.); c+=vec3(.62,.50,1.)*uLine*on*(1.-smoothstep(.7,1.7,abs(g.z)/f)); } o=vec4(c,0.); } // the line runs along the middle of the Milky Way`);
 const starVAO=gl.createVertexArray(); let nStars=0;
 { const raw=Uint8Array.from(atob(STARS64),c=>c.charCodeAt(0)), v=new DataView(raw.buffer); nStars=raw.length/6; const d=new Float32Array(nStars*5);
   for(let i=0;i<nStars;i++){ const lon=v.getUint16(i*6,true)/65535*2*Math.PI, lat=(v.getUint16(i*6+2,true)/65535-.5)*Math.PI; d.set([Math.cos(lat)*Math.cos(lon),Math.sin(lat),-Math.cos(lat)*Math.sin(lon),raw[i*6+4]/25-2,raw[i*6+5]/100-.4],i*5); }
@@ -1553,9 +1553,25 @@ void main(){ float w=dot(aD,uF); gl_PointSize=1.; vC=vec3(0); gl_Position=vec4(2
 const SKY={milky:1,stars:1,wide:2.1}; // brightness, and how much more sky is shown than a lens this long would really take in, so the Milky Way reads as a band
 function drawSky(T){
   const set=u=>{ gl.uniform3fv(u.uR,K.r); gl.uniform3fv(u.uU,K.u); gl.uniform3fv(u.uF,K.f); gl.uniform2f(u.uTan,T[0]*SKY.wide,T[1]*SKY.wide); };
-  gl.useProgram(milkyP.p); set(milkyP.u); gl.uniformMatrix3fv(milkyP.u.uGal,false,GAL); bindTex(1,gl.TEXTURE_CUBE_MAP,skyCube); gl.uniform1i(milkyP.u.uSky,1); gl.uniform1f(milkyP.u.uGain,.30*SKY.milky); tri();
+  gl.useProgram(milkyP.p); set(milkyP.u); gl.uniformMatrix3fv(milkyP.u.uGal,false,GAL); bindTex(1,gl.TEXTURE_CUBE_MAP,skyCube); gl.uniform1i(milkyP.u.uSky,1); gl.uniform1f(milkyP.u.uGain,.30*SKY.milky); gl.uniform1f(milkyP.u.uLine,planeAlpha*.40); tri();
   gl.useProgram(starsP.p); set(starsP.u); gl.uniform1f(starsP.u.uDpr,Math.max(.75,H/innerHeight)*SKY.stars); gl.uniform1f(starsP.u.uT,still?0:time); gl.bindVertexArray(starVAO); gl.drawArrays(gl.POINTS,0,nStars); gl.bindVertexArray(emptyVAO);
 }
+
+// ---------- the galactic plane: the flat disc of the Milky Way, carried through the Sun ----------
+let showPlane=false, planeAlpha=0; const GX=[GAL[0],GAL[3],GAL[6]], GY=[GAL[1],GAL[4],GAL[7]]; // towards the galaxy's centre, and a quarter turn on
+const planeOn=()=>showPlane&&!inAR, planeR=()=>far(46), planeDist=()=>{ if(!planeOn()) return 0; const T=tans(); return planeR()/Math.sin(Math.atan(Math.min(T[0]*.88,T[1]*.66))); };
+const discP=program(`uniform vec3 uEye,uRt,uUp,uFw,uX,uY; uniform vec2 uTan,uOff; uniform float uR; out vec2 vQ; out vec3 vP;
+void main(){ vQ=(vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.)*1.02; vec3 p=(uX*vQ.x+uY*vQ.y)*uR-uEye; vP=p; float w=dot(p,uFw); gl_Position=vec4(dot(p,uRt)/uTan.x-uOff.x*w,dot(p,uUp)/uTan.y-uOff.y*w,0.,w); }`,`
+in vec2 vQ; in vec3 vP; out vec4 o; uniform float uA; uniform vec4 uSph[16]; uniform int uNS;
+float line(float x,float f,float w){ return (1.-smoothstep(w,w+1.,abs(x)/max(f,1e-6)))*min(1.,.35/max(f,.35)); }
+void main(){ float r=length(vQ),a=atan(vQ.y,vQ.x),d=length(vP); vec3 dir=vP/d; float v=1.; for(int i=0;i<uNS;i++){ float t=dot(uSph[i].xyz,dir); if(t>0.&&d>t) v*=smoothstep(uSph[i].w*.98,uSph[i].w*1.01,length(uSph[i].xyz-dir*t)); }
+  float in_=1.-smoothstep(1.-fwidth(r)*1.5,1.,r); if(in_<=0.) discard; float k=a/6.2831853*24., fr=length(vec2(dFdx(vQ.x),dFdy(vQ.x)))+length(vec2(dFdx(vQ.y),dFdy(vQ.y))), ring=line(fract(r*5.+.5)-.5,fwidth(r)*5.,.25)*step(.1,r), spoke=line(fract(k+.5)-.5,fr*.7/max(r,.05)*3.82,.25)*smoothstep(.12,.3,r), edge=line(r-.992,fwidth(r),.8);
+  float q=vQ.x, shaft=(1.-smoothstep(.0035,.0035+fwidth(vQ.y),abs(vQ.y)))*step(.06,q)*step(q,.90), head=step(.88,q)*step(q,.985)*(1.-smoothstep(0.,fwidth(vQ.y)*1.5,abs(vQ.y)-(.985-q)*.36)), arrow=max(shaft,head);
+  vec3 c=vec3(.62,.50,1.)*(.020+.018*(1.-r)+.17*ring+.10*spoke+.42*edge)*(1.-arrow)+vec3(1.,.74,.36)*arrow*.75; o=vec4(c*v*uA*in_,0.); }`);
+function drawPlane(T){
+  const R=planeR(), a=planeAlpha*smooth(.25,1.1,cam.dist/R), u=discP.u; if(a<.004||inAR) return; gl.useProgram(discP.p); viewU(u,T); gl.uniform3fv(u.uEye,eye); gl.uniform3fv(u.uX,GX); gl.uniform3fv(u.uY,GY); gl.uniform1f(u.uR,R); gl.uniform1f(u.uA,a); gl.uniform4fv(u.uSph,sph); gl.uniform1i(u.uNS,nSph); gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+function setPlane(v){ showPlane=v; $('plane').checked=v; place(); drawPanel(); if(!inAR&&(v||focus==='all')) goTo('all',2.6,isTop()?undefined:{az:v?Math.PI+.5:cam.az,el:v?.30:restEl('all'),dist:homeDist('all')}); } // from the side, so its tilt against the orbits is plain
 
 // ---------- the gravity grid: a sheet that every body dents ----------
 // Real masses (GM in km3/s2, NASA JPL). A dent's depth follows how hard it is to escape from the body, GM/R, squeezed with a fifth root:
@@ -1664,7 +1680,7 @@ function render(ar){ // ar: a phone's view of the room, see startAR
   }
   drawPlanets(near,T);
   nSph=0; for(const [k,r] of ['sun',...ORDER].map(k=>[k,rad[k]*pxPer(len(sub(pos[k],eye)))]).filter(v=>v[1]>.7).sort((a,b)=>b[1]-a[1]).slice(0,16)) sph.set([...sub(pos[k],eye),rad[k]],4*nSph++); if(arVis('belt')>.01) drawBelt(T);
-  drawGravity(T);
+  drawGravity(T); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE); drawPlane(T);
   if(orbitAlpha>.01||bubAlpha>.01){ gl.blendFunc(gl.ONE,gl.ONE); gl.useProgram(lineP.p); viewU(lineP.u,T); gl.uniform4fv(lineP.u.uSph,sph); gl.uniform1i(lineP.u.uNS,nSph); gl.bindVertexArray(lineVAO); ORDER.forEach(drawOrbit); drawTrails(); drawBubble(T); }
   // bloom pyramid
   gl.disable(gl.BLEND); gl.useProgram(downP.p); gl.uniform1i(downP.u.uS,0);
@@ -1705,7 +1721,7 @@ const isoOf=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,16);
 $('when').onchange=e=>{ const t=Date.parse(e.target.value+'Z'); if(!isNaN(t)){ jd=t/864e5+2440587.5; keepInRange(); } };
 function keepInRange(){ if(jd>=JD_MIN&&jd<JD_MAX) return; eclNote=jd<JD_MIN?'Dates start in 1800':'Dates stop at the end of the year 3000'; eclNoteEnd=performance.now()+5000; jd=clamp(jd,JD_MIN,JD_MAX-1/1440); }
 $('now').onclick=()=>{ jd=Date.now()/864e5+2440587.5; rateIx=1; rate=1; ownRate=true; setPaused(false); };
-$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked); $('voyager').onchange=e=>setVoy(e.target.checked); $('bubble').onchange=e=>setBub(e.target.checked);
+$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked); $('voyager').onchange=e=>setVoy(e.target.checked); $('bubble').onchange=e=>setBub(e.target.checked); $('plane').onchange=e=>setPlane(e.target.checked);
 function setGrav(v){ // turning it on up close: step back and up, so the dent is in view
   showGrav=v; $('gravity').checked=v; $('arGravity').setAttribute('aria-pressed',v); if(v&&!inAR&&!fly&&!wide(focus)&&focus!=='sun'&&cam.tdist<homeDist(focus)*1.5){ goTo(focus,1.8,{az:cam.az,el:Math.max(cam.el,.42)}); cam.tdist=viewDist(focus); }
 }
@@ -1761,17 +1777,17 @@ function drawFamily(){ // the moons (or big asteroids) that belong to what you a
   const g=groupOf(focus); $('family').replaceChildren(...(g?[g,...FAMILY[g]]:[]).map(k=>{ const b=document.createElement('button'); b.dataset.k=k; b.textContent=k==='belt'?'Whole belt':NAMES[k]; b.onclick=()=>goTo(k); return b; }));
 }
 function liveRows(){
-  if(focus==='all'){ const g=k=>len(sub(now[k],now.earth))*AU/1e6; return [['Earth to Sun',(len(now.earth)*AU/1e6).toFixed(1)+' million km'],['Earth to Mars',g('mars').toFixed(1)+' million km'],['Earth to Jupiter',g('jupiter').toFixed(1)+' million km'],['Earth to Pluto',g('pluto').toFixed(0)+' million km'],...(showBub?[['Sun to bubble’s edge','18 billion km']]:[])]; }
+  if(focus==='all'){ const g=k=>len(sub(now[k],now.earth))*AU/1e6; return [['Earth to Sun',(len(now.earth)*AU/1e6).toFixed(1)+' million km'],['Earth to Mars',g('mars').toFixed(1)+' million km'],['Earth to Jupiter',g('jupiter').toFixed(1)+' million km'],['Earth to Pluto',g('pluto').toFixed(0)+' million km'],...(showBub?[['Sun to bubble’s edge','18 billion km']]:[]),...(showPlane?[['Galactic plane’s tilt','60°'],['To galaxy’s centre','26,700 light-years']]:[])]; }
   if(focus==='sun'||focus==='belt') return []; const h=.02,a=solve(jd-h),b=solve(jd+h);
   if(focus==='moon'){ const m=now.rel.moon,s=now.moon, lit=(1+dot(m,s)/(len(m)*len(s)))/2, wax=solve(jd+.04), l2=(1+dot(wax.rel.moon,wax.moon)/(len(wax.rel.moon)*len(wax.moon)))/2; return [['From Earth',n0(len(m)*AU)+' km'],['Lit, seen from Earth',Math.round(lit*100)+'%, '+(l2>lit?'growing':'shrinking')],['Speed around Earth',(len(sub(b.rel.moon,a.rel.moon))*AU/(2*h*86400)).toFixed(2)+' km/s']]; }
   if(HOST[focus]){ const h=NAMES[HOST[focus]],v=now.rel[focus],s=now[HOST[focus]],q=(v[0]*s[0]+v[1]*s[1]+v[2]*s[2])/len(s),dark=q>0&&Math.sqrt(Math.max(0,len(v)**2-q*q))*AU<KM[HOST[focus]]; return [...(dark?[['Now','in '+h+(h.endsWith('s')?'’':'’s')+' shadow']]:[]),['From '+h,n0(len(v)*AU)+' km'],['Speed around '+h,(len(sub(satRel(focus,now.d+.001),satRel(focus,now.d-.001)))*AU/172.8).toFixed(2)+' km/s']]; }
   if(VOYAGE[focus]){ const D=len(now[focus])*AU,E=len(sub(now[focus],now.earth))*AU,t=E/299792.458; return [['From the Sun',D<1e10?n0(D/1e6)+' million km':(D/1e9).toFixed(2)+' billion km'],['Signal to Earth takes',t<100?t.toFixed(1)+' seconds':t<7200?(t/60).toFixed(0)+' minutes':t<172800?(t/3600).toFixed(1)+' hours':(t/86400).toFixed(1)+' days'],['Speed',(len(sub(voyAt(focus,now.d+.005),voyAt(focus,now.d-.005)))*AU/864).toFixed(1)+' km/s']]; }
   const D=len(now[focus])*AU; return [['From the Sun',(D/1e6).toFixed(1)+' million km'],['Sunlight takes',(D/299792.458/60).toFixed(1)+' minutes'],['Speed',(len(sub(b[focus],a[focus]))*AU/(2*h*86400)).toFixed(1)+' km/s']];
 }
-const tags={}; for(const k of ['sun',...ORDER,...PROBES,'bubble']){ const b=document.createElement('button'); b.className='tag'; b.textContent=NAMES[k]; b.onclick=()=>goTo(k); b.tabIndex=-1; $('tags').append(b); tags[k]=b; }
-const TAGS=['sun','voyager1','voyager2','bubble','jupiter','saturn','uranus','neptune','pluto','earth','mars','venus','mercury',...ORDER.filter(k=>HOST[k]),'ceres','vesta']; // who keeps their name when two would overlap
+const tags={}; for(const k of ['sun',...ORDER,...PROBES,'bubble','galaxy']){ const b=document.createElement('button'); b.className='tag'; b.textContent=NAMES[k]; b.onclick=()=>goTo(k); b.tabIndex=-1; $('tags').append(b); tags[k]=b; }
+const TAGS=['sun','voyager1','voyager2','bubble','galaxy','jupiter','saturn','uranus','neptune','pluto','earth','mars','venus','mercury',...ORDER.filter(k=>HOST[k]),'ceres','vesta']; // who keeps their name when two would overlap
 function drawTags(){
-  const T=tans(), at={}, craft=[...probesOn(),...(bubbleOn()&&focus==='all'&&!isTop()?['bubble']:[])]; if(bubbleOn()){ pos.bubble=bubblePoint([0,0,1]); rad.bubble=1e-4; } for(const k of [...PROBES,'bubble']) if(!craft.includes(k)) tags[k].style.visibility='hidden';
+  const T=tans(), at={}, craft=[...probesOn(),...(bubbleOn()&&focus==='all'&&!isTop()?['bubble']:[]),...(planeOn()&&focus==='all'?['galaxy']:[])]; if(planeOn()){ pos.galaxy=mul(GX,planeR()); rad.galaxy=1e-4; } if(bubbleOn()){ pos.bubble=bubblePoint([0,0,1]); rad.bubble=1e-4; } for(const k of [...PROBES,'bubble','galaxy']) if(!craft.includes(k)) tags[k].style.visibility='hidden';
   for(const k of ['sun',...ORDER,...craft]){ const c=sub(pos[k],eye), z=dot(c,K.f), r=rad[k]*pxPer(Math.max(z,1e-9)); at[k]={z,r,x:(dot(c,K.r)/(z*T[0])-(T[2]||0)+1)/2*innerWidth,y:(1-dot(c,K.u)/(z*T[1])+(T[3]||0))/2*innerHeight}; }
   const taken=[]; for(const k of [focus,...TAGS].filter((k,i,l)=>at[k]&&l.indexOf(k)===i)){ const a=at[k]; let on=showNames&&a.z>0&&a.r<innerHeight*.13&&a.x>-20&&a.x<innerWidth&&a.y>0&&a.y<innerHeight&&born>1.5;
     for(const j in at){ const b=at[j]; if(j!==k&&b.z>0&&b.z<a.z&&Math.hypot(a.x-b.x,a.y-b.y)<b.r) on=false; } if(HOST[k]){ const p=at[HOST[k]]; if(Math.hypot(a.x-p.x,a.y-p.y)<p.r+26) on=false; } if((k==='ceres'||k==='vesta')&&groupOf(focus)!=='belt') on=false; if(HOST[k]&&apart(k)<70||arVis(k)<.9||(inAR&&k===focus)) on=false;
@@ -1788,7 +1804,7 @@ function advance(dt){ // everything that moves, by dt real seconds
   jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ keepInRange(); setPaused(true); }
   if(!still) spin+=clamp(rate/86400/25.38*2*Math.PI,-.12,.12)*dt; // the real 25-day turn, held back at high speeds so it stays watchable
   if(scaleMix!==scaleAim){ const o=homeDist(focus), gap=scaleAim-scaleMix, step=dt*Math.min(1.2,.1+6*Math.abs(gap)); scaleMix=still||Math.abs(gap)<=step?scaleAim:scaleMix+Math.sign(gap)*step; place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; cam.pan=mul(cam.pan,q); }
-  orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); bubAlpha+=((showBub?1:0)-bubAlpha)*(1-Math.exp(-dt*4)); voyAlpha+=((showVoy?1:0)-voyAlpha)*(1-Math.exp(-dt*4)); if(VOYAGE[focus]&&!inAR&&(!showVoy||notYet(focus))) goTo(showVoy?'earth':'all'); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
+  orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); planeAlpha+=((showPlane?1:0)-planeAlpha)*(1-Math.exp(-dt*4)); bubAlpha+=((showBub?1:0)-bubAlpha)*(1-Math.exp(-dt*4)); voyAlpha+=((showVoy?1:0)-voyAlpha)*(1-Math.exp(-dt*4)); if(VOYAGE[focus]&&!inAR&&(!showVoy||notYet(focus))) goTo(showVoy?'earth':'all'); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
 }
 function frame(t){
   requestAnimationFrame(frame); if(inAR){ last=t; return; } const raw=(t-last)/1000; last=t; const dt=Math.min(raw,.05); born+=dt; if(!frozen) advance(dt); render(); drawTags(); drawEdgeTag(); const up=String(isTop()); if($('top').getAttribute('aria-pressed')!==up) $('top').setAttribute('aria-pressed',up);
@@ -1932,7 +1948,7 @@ function pace(raw){
 }
 window.arState=()=>({focus,over,unit,lift,spot,turn,rise,quality,trip:!!trip,size:sizes[focus]||1,rad:rad[focus],ringAt,log,eye,K,T:arT,eps:pos,wells,cap:arGrid().cap,edge:gravEdge});
 }
-window.sim={SKY,GAL,setAim(az,el){cam.az=az;cam.el=el;cam.vaz=cam.vel=0;},setBub,bubbleAt,bubblePoint,setVoy,voyAt,voyDraw,PROBES,get now(){return now;},get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,goEclipse,get ecl(){return ecl;},get K(){return K;},get T(){return tans();},get eye(){return eye;},get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){scaleAim=scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;cam.pan=[0,0,0];cam.home=false;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
+window.sim={setPlane,SKY,GAL,setAim(az,el){cam.az=az;cam.el=el;cam.vaz=cam.vel=0;},setBub,bubbleAt,bubblePoint,setVoy,voyAt,voyDraw,PROBES,get now(){return now;},get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,goEclipse,get ecl(){return ecl;},get K(){return K;},get T(){return tans();},get eye(){return eye;},get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){scaleAim=scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;cam.pan=[0,0,0];cam.home=false;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
 document.getElementById('msg').textContent=''; document.body.classList.add('ready');
 requestAnimationFrame(t=>{ last=t; frame(t); });
 }
