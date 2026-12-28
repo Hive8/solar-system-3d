@@ -64,16 +64,16 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   @media(pointer:fine) and (min-width:701px){#bodies button{min-height:36px}#bodies{padding:5px;gap:2px}#family button{min-height:32px;padding:0 9px}}
   @media(min-width:701px){#side{max-height:calc(100vh - 32px)}#panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;min-height:0}}
   @media(max-width:1680px) and (min-width:701px){#side{max-height:calc(100vh - 100px)}}
-  @media(max-width:1350px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
-  @media(max-width:1350px){#bar{width:max-content;flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
+  @media(max-width:1450px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
+  @media(max-width:1450px){#bar{width:max-content;flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
   @media(max-width:930px){#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 172px)}}
   @media(max-width:700px){
     #side{left:0;right:0;width:auto;top:max(8px,env(safe-area-inset-top));gap:8px}
     #bodies{display:flex;overflow-x:auto;border-radius:0;border-width:0 0 1px;padding:2px 8px;scrollbar-width:none} #bodies button{flex:none;padding:0 10px;gap:7px}
     #family{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px 6px} #family button{flex:none;min-height:44px}
     #panel{margin:0 12px;padding:9px 12px 6px;width:auto} h1{font-size:18px} #about{display:none} dl div:nth-child(n+4){display:none}
-    #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:12px;width:100%} #size{flex:1;width:auto;min-width:0} #scaleNow{font-size:13px}
-    #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 212px)}
+    #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:0 12px;width:100%;flex-wrap:wrap;justify-content:space-between} #opts label{gap:5px} #size{flex:none;width:100%;flex-direction:row;align-items:center;gap:12px;height:34px} #scaleNow{font-size:13.5px;width:112px;text-align:left} #scale{flex:1;width:auto}
+    #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 246px)}
     #top{position:absolute;right:0;bottom:calc(100% + 8px);background:#120d10d9}
   }
   @media(max-width:429px){#eclipse span{display:none} #now,#eclipse{padding:0 9px} #clock{gap:6px} #when{padding:0 6px} #when::-webkit-calendar-picker-indicator{display:none}}
@@ -108,7 +108,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
     <button data-k="earth" style="--c:#3f86e6"><i></i>Earth</button><button data-k="mars" style="--c:#cf5a30"><i></i>Mars</button>
     <button data-k="belt" style="--c:radial-gradient(circle at 30% 35%,#b9aa98 0 22%,#0000 24%),radial-gradient(circle at 72% 62%,#a59a90 0 24%,#0000 26%),radial-gradient(circle at 35% 82%,#8d857c 0 14%,#0000 16%)"><i></i>Asteroids</button><button data-k="jupiter" style="--c:linear-gradient(#cdb597 0 22%,#9a6240 0 42%,#e0cdb0 0 58%,#a86a48 0 76%,#bda68a 0)"><i></i>Jupiter</button>
     <button data-k="saturn" style="--c:linear-gradient(160deg,#0000 42%,#d9bd8a 43% 57%,#0000 58%),radial-gradient(circle,#e3c78f 0 48%,#0000 52%)"><i></i>Saturn</button><button data-k="uranus" style="--c:#93d3da"><i></i>Uranus</button>
-    <button data-k="neptune" style="--c:#3f66dd"><i></i>Neptune</button><button data-k="pluto" style="--c:linear-gradient(120deg,#6d4330 0 40%,#e8d8c2 0)"><i></i>Pluto</button>
+    <button data-k="neptune" style="--c:#3f66dd"><i></i>Neptune</button><button data-k="pluto" style="--c:linear-gradient(120deg,#6d4330 0 40%,#e8d8c2 0)"><i></i>Pluto</button><button data-k="voyager1" style="--c:#7be088" hidden><i></i>Voyager 1</button><button data-k="voyager2" style="--c:#f08fdc" hidden><i></i>Voyager 2</button>
   </nav>
   <section id="panel"><div id="family" role="group" aria-label="Moons and neighbours"></div><h1 id="title"></h1><p id="about"></p><dl id="facts"></dl></section>
 </div>
@@ -117,7 +117,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-11" max="11" step="1" value="6" aria-label="Speed of time"></div>
   <button id="go" hidden>View in AR</button>
   <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="3000-12-31T23:59" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
-  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><div id="size"><span id="scaleNow">True scale 0%</span><input id="scale" type="range" min="0" max="100" step="1" value="0" aria-label="From easy to see to true scale" aria-valuetext="Easy to see, not to scale"></div></div>
+  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="voyager" type="checkbox">Voyagers</label><div id="size"><span id="scaleNow">True scale 0%</span><input id="scale" type="range" min="0" max="100" step="1" value="0" aria-label="From easy to see to true scale" aria-valuetext="Easy to see, not to scale"></div></div>
 </div>
 <div id="hint">Drag to look around, right-drag to move the scene, scroll to zoom, click a planet to fly to it</div>
 <div id="ecl" class="ui" role="status"></div>
@@ -812,6 +812,11 @@ function nextEclipse(j){ // the first one whose deepest moment is still to come
   for(let t=j-1;t<JD_MAX;t+=10){ const e=eclipseBy(t); if(e&&e.max>j&&e.max<JD_MAX) return e; } return null;
 }
 
+// time (days from J2000), place (AU) and speed (AU a day), thinned from JPL Horizons; between them a smooth curve, after the last one free coasting
+const VOYAGE={voyager1:[-8152.91667,.965084845,-.291327592,-.00000916079684,.00921473,.02340464,.0004718076,-8152.89583,.965246201,-.290848291,8.97469621e-7,.00719237,.02263665,.0004675436,-8152.8125,.965823848,-.28899122,.0000379185121,.006834529,.02213917,.0004338726,-8151.75,.972856967,-.265574829,.00048487781,.006456654,.0220503,.0004171675,-8124.90972,1.04592173,.333106051,.0112375114,-.0007877721,.02188384,.0003746982,-8092.90972,.923145544,.982151435,.0218299284,-.006221278,.01845945,.0002869668,-8050.90972,.593207233,1.65952328,.0318279626,-.008942653,.01401013,.0001956947,-7994.90972,.0639704723,2.32441671,.0405655835,-.00968357,.01006245,.0001234494,-7916.90972,-.683040908,2.97224388,.0478624375,-.0093645,.00685242,.00006944865,-7808.90972,-1.64900722,3.56460826,.0530262183,-.008509995,.004359244,.00003036836,-7644.90972,-2.94239877,4.09571113,.0551404794,-.007310344,.002397707,-.000002723269,-7615.20833,-3.15738013,4.1669875,.0549113685,-.007217619,.002617749,-.00001697729,-7609.25,-3.20094022,4.18466423,.0547708246,-.007571765,.003712177,-.00003391197,-7607.74306,-3.21293525,4.19132261,.0547177953,-.008814376,.005636606,-.00002624798,-7607.25694,-3.21779829,4.19452315,.0547237686,-.01226426,.007764665,.0001070978,-7607.03472,-3.22117678,4.19622221,.0547877703,-.01904169,.006134323,.0005715505,-7606.86111,-3.22479033,4.19663946,.0549283467,-.021097,-.001218469,.0009670192,-7606.54861,-3.23081748,4.1953748,.055229108,-.0177319,-.00548373,.0009172154,-7605.70139,-3.24427668,4.19013924,.0559281998,-.01479422,-.006419285,.0007626737,-7602.75,-3.284631,4.1711557,.0579747516,-.01309495,-.006399265,.000656766,-7588.90972,-3.45749638,4.08328735,.0665276682,-.01220844,-.006349738,.0006008021,-7542.90972,-4.00576771,3.7850124,.0935169567,-.01170257,-.006630329,.0005783022,-7300.90972,-6.61870131,2.04463224,.226760748,-.009982972,-.007566123,.0005242826,-7050.90972,-8.95443213,.120853845,.352030073,-.008804014,-.007754223,.0004807494,-6995.5,-9.43808987,-.309135373,.378520847,-.008735318,-.007785422,.0004806599,-6989.875,-9.48791684,-.353136468,.381297736,-.009217657,-.007933187,.0005447121,-6988.89583,-9.49730128,-.361068918,.381941498,-.01033744,-.008471437,.0009677974,-6988.625,-9.5002955,-.36347916,.38235312,-.01208733,-.009723123,.002766825,-6988.5,-9.50181494,-.364813395,.382952573,-.01118886,-.01163874,.007398379,-6988.36111,-9.50301247,-.36642789,.38416295,-.006680851,-.01129727,.009023685,-6988.01389,-9.50483568,-.370146242,.387113091,-.004575903,-.01035928,.008091304,-6986.625,-9.51051816,-.38405054,.397652698,-.003896965,-.009853772,.007347888,-6977.08333,-9.5461323,-.476682165,.465499402,-.003672644,-.009661668,.00703382,-6900.90972,-9.81480626,-1.20901203,.997151266,-.003402859,-.009596115,.006956227,-6514.90972,-10.9400795,-4.86937878,3.6470227,-.002515542,-.009349135,.006762564,-6060.90972,-11.9459664,-9.03984323,6.66246567,-.001979836,-.009033311,.006529901,-5468.90972,-13.0092071,-14.2924821,10.4595745,-.001655805,-.008732771,.006313606,-4698.90972,-14.2037146,-20.9144534,15.2479418,-.001472902,-.008488738,.006138676,-3710.90972,-15.6015254,-29.2052785,21.2415103,-.001368858,-.008312078,.006005727,-2918.90972,-16.6642334,-35.7514619,25.9692222,-.0013175,-.008223228,.005936891],
+voyager2:[-8168.85139,.856215178,-.538959446,-.00000601957147,.01220576,.02138223,.002942623,-8168.83056,.856444407,-.538523543,.0000442934945,.01056058,.02056083,.002170079,-8168.74722,.857307475,-.536838471,.000212055647,.01028164,.02008027,.001952359,-8167.68472,.868043397,-.515571761,.00222902381,.009963838,.02006476,.001887055,-8140.84722,1.0372169,.0569286974,.0507564441,.002544016,.02186559,.001676539,-8110.84722,1.00544492,.686352034,.0942964522,-.004095785,.01961991,.001218573,-8072.84722,.761594962,1.34847852,.130668076,-.008085341,.01527739,.0007285752,-8022.84722,.309208406,1.99490067,.156533175,-.009612309,.01087671,.0003451647,-7954.84722,-.351847766,2.59628372,.169780668,-.009648218,.007133274,.0000756822,-7860.84722,-1.22440573,3.11165041,.167319883,-.008859839,.004108863,-.0001057699,-7730.84722,-2.29406154,3.47506169,.144929622,-.007604183,.001704124,-.0002235633,-7538.84722,-3.59004151,3.5950186,.0932455673,-.005944043,-.0001951816,-.0003094666,-7496.84722,-3.83335563,3.5854838,.0795448145,-.005672109,-.0001027428,-.0003564607,-7484.84722,-3.90196349,3.58798901,.0748847548,-.005925611,.0009050855,-.0004495925,-7481.95833,-3.92017894,3.59244654,.0734635741,-.007174494,.002606834,-.0005473431,-7480.95833,-3.92867598,3.59575107,.0729309197,-.01087847,.003827902,-.0004263264,-7480.45833,-3.93522449,3.59715668,.0728414655,-.01505065,.0008491483,.000148487,-7479.79167,-3.94531913,3.59578397,.0731435042,-.01451298,-.004037908,.0006156402,-7478.16667,-3.96658225,3.58716683,.0742051128,-.01214003,-.005850788,.000648433,-7472.45833,-4.02979822,3.55226324,.0776637267,-.01051136,-.006199549,.000577374,-7448.84722,-4.26368297,3.40437291,.0904379679,-.009581591,-.006321092,.0005223172,-7368.84722,-4.9918214,2.88259638,.130594567,-.008713549,-.006711123,.0004881064,-7126.84722,-6.87579135,1.17037046,.24143603,-.006955915,-.007306225,.0004299689,-6844.84722,-8.62725965,-.905456473,.354789299,-.005570765,-.007351693,.0003767739,-6724.84722,-9.27109008,-1.78471224,.398985472,-.005213012,-.007310959,.0003622236,-6705.95833,-9.37071928,-1.92328726,.405886693,-.005532489,-.007436528,.0003777282,-6703.28472,-9.38628015,-1.94352731,.406930729,-.006444137,-.007908527,.0004165548,-6702.65278,-9.39071108,-1.94881058,.407205875,-.007971078,-.009345393,.0004599286,-6702.45139,-9.39243662,-1.95095392,.407297007,-.009044667,-.01295428,.0004042861,-6702.34722,-9.39326661,-1.9525635,.407323804,-.005631415,-.01783894,.00003877516,-6702.22917,-9.3935395,-1.95467721,.407304753,-.00001729489,-.01712171,-.0002722349,-6701.95833,-9.39317663,-1.95886911,.407223869,.001912786,-.01439917,-.0002970546,-6701.04167,-9.39121387,-1.97101886,.406973879,.002195785,-.01266367,-.000256386,-6696.70833,-9.38180709,-2.02337525,.405953064,.002152204,-.01183881,-.0002263398,-6662.84722,-9.3083057,-2.41660498,.398527428,.002216722,-.0115449,-.0002181588,-6446.84722,-8.76170501,-4.87843143,.348839745,.0028302,-.01125137,-.0002419089,-6056.84722,-7.49400105,-9.14366192,.248329984,.003589688,-.0106106,-.0002697646,-5598.84722,-5.74431745,-13.8428287,.12161341,.003986889,-.009943193,-.000281033,-5110.84722,-3.75615839,-18.5672485,-.0161940757,.004133682,-.009458782,-.0002829953,-5091,-3.6740687,-18.7551459,-.0218181581,.004146424,-.009570114,-.0002853815,-5089.97917,-3.66981025,-18.7650505,-.0221090655,.004284888,-.01008201,-.0002756136,-5089.78472,-3.66891634,-18.7670885,-.0221533648,.005440029,-.01106328,-.00008210677,-5089.68056,-3.66823588,-18.768216,-.022138739,.007312715,-.01024622,.0003130581,-5089.39583,-3.66609902,-18.7709059,-.0220311532,.007507498,-.009088119,.0003905261,-5087.41667,-3.65139017,-18.7883358,-.0212688315,.007403693,-.00872526,.0003823581,-5032.84722,-3.24856871,-19.2605417,-.00056074768,.007382162,-.008629713,.0003791746,-4478.84722,.849621918,-23.9369321,.209221811,.007400758,-.008279732,.0003779049,-3806.84722,5.81216859,-29.4027153,.462131204,.007367141,-.008014184,.0003749181,-3782.66667,5.99044476,-29.5967224,.471209701,.007414796,-.008106723,.0003788184,-3781.57292,5.99860978,-29.6057054,.471624706,.007612384,-.008535793,.0003707889,-3781.39931,5.99995663,-29.6072505,.471680751,.008045438,-.009711281,.0001480459,-3781.35417,6.00032828,-29.6077285,.471668526,.008380115,-.01211755,-.001334298,-3781.33333,6.00048855,-29.6080029,.471594828,.006140117,-.01333892,-.006581277,-3781.30903,6.00059329,-29.6082746,.471397928,.003308879,-.009445591,-.008445106,-3781.25,6.00076404,-29.6087524,.470923653,.002737856,-.007407832,-.007721638,-3781,6.00143366,-29.6104581,.469093484,.002665179,-.006579077,-.007133124,-3779.125,6.00643408,-29.6224066,.45606416,.00266854,-.006312542,-.006893438,-3716.84722,6.1725628,-30.0121526,.0294950822,.002666748,-.006243266,-.00684522,-2918.84722,8.28285918,-34.9081284,-5.42727807,.00262486,-.006039936,-.00682765]};
+const FLYBY={voyager1:[['earth',-8152.9167,[-0.0000017,-0.0000657,-0.0000050]],['jupiter',-7606.9931,[0.0004643,0.0004608,-0.0000659]],['saturn',-6988.5069,[0.0106884,-0.0009772,-0.0002822]]],
+voyager2:[['earth',-8168.8514,[-0.0000053,-0.0000593,-0.0000048]],['jupiter',-7480.5833,[0.0001572,0.0009887,-0.0000581]],['saturn',-6702.3611,[0.0110273,0.0004931,-0.0003133]],['uranus',-5089.7500,[-0.0012903,0.0071907,-0.0001091]],['neptune',-3781.3299,[-0.0024047,0.0020788,-0.0000340]]]}; // planet, time, and how far our planet is from the real one then
 // ---------- Earth's map: hand-placed coastlines (lon,lat), roughened into real-looking coasts by the shader ----------
 const LAND=`-6,35.8 0,36 10,37.3 11,34 10,34 15,32.3 20,31 20,32.5 23,32.6 29,31 32.5,31.2 32.6,29.9 34,26.5 35.7,23.9 37.2,21 37.4,18.7 39.5,15.5 43,12.5 43.3,11.5 45,10.5 51.2,11.9 51,10.4 49,6.5 46,2.5 42,-1 39.5,-4.5 39,-7 40.5,-10.7 40.6,-15 37,-17.7 34.8,-19.8 35.5,-23.5 32.8,-26 32.5,-28.5 30,-31.5 27,-33.6 22,-34.1 18.5,-34.2 18,-32 16.5,-28.6 14.5,-22.8 11.8,-17.5 13.5,-12.5 13,-9 12,-5.5 9,-1 9.5,2.5 9.5,4 7,4.4 4.5,6.3 1,6 -2,4.8 -4,5.2 -7.5,4.4 -11,6.8 -13.3,8.9 -15,11 -16.8,13 -17.4,14.7 -16.3,19 -17,21 -16,23.7 -14.5,26.3 -13,27.8 -10,29.5 -9.6,31.5 -7,33.5
 49.3,-12 50.4,-15.6 49.5,-18 47.5,-24.8 45.2,-25.5 43.4,-22.5 44.4,-19.8 44.3,-16.3 47.5,-14.8
@@ -1270,6 +1275,7 @@ const KM={sun:695700,mercury:2439.7,venus:6051.8,earth:6371,moon:1737.4,mars:338
 const NAMES={sun:'Sun',mercury:'Mercury',venus:'Venus',earth:'Earth',moon:'Moon',mars:'Mars',phobos:'Phobos',deimos:'Deimos',ceres:'Ceres',vesta:'Vesta',jupiter:'Jupiter',io:'Io',europa:'Europa',ganymede:'Ganymede',callisto:'Callisto',saturn:'Saturn',mimas:'Mimas',enceladus:'Enceladus',tethys:'Tethys',dione:'Dione',rhea:'Rhea',titan:'Titan',iapetus:'Iapetus',uranus:'Uranus',miranda:'Miranda',ariel:'Ariel',umbriel:'Umbriel',titania:'Titania',oberon:'Oberon',neptune:'Neptune',proteus:'Proteus',triton:'Triton',pluto:'Pluto',charon:'Charon'};
 const ORDER=Object.keys(NAMES).slice(1), KINDS={saturn:6,uranus:7,neptune:8,titan:9,pluto:10,triton:10,mercury:0,venus:1,earth:2,moon:3,mars:5,jupiter:4,io:0,europa:0,ganymede:0,callisto:0,ceres:0};
 for(const k in SATS) KINDS[k]??=0;
+NAMES.voyager1='Voyager 1'; NAMES.voyager2='Voyager 2'; // spacecraft, kept apart from the bodies in ORDER
 const FLAT={jupiter:.06487,saturn:.09796,uranus:.0229,neptune:.0171}; // how squashed the fast spinners are
 const LUMPS={phobos:[1.17,1.03,.82],deimos:[1.26,.97,.82],vesta:[1.09,1.06,.85],proteus:[1.04,.99,.96]}; // shapes, relative to the mean radius
 const HOST={moon:'earth'}; for(const k in SATS) HOST[k]=SATS[k].of; // what each moon circles
@@ -1302,22 +1308,23 @@ function place(){
   if(inAR){ for(const k of ORDER) rad[k]=Math.max(1e-5,AR_SIZE*Math.pow(rad[k],1-.3*over)*arVis(k)); rad.sun=Math.max(1e-5,arVis('sun')); }
   for(const k of ORDER) if(!HOST[k]){ const v=toGL(now[k]), r=len(v); pos[k]=mul(v,far(r)/r); }
   for(const k in HOST) pos[k]=add(pos[HOST[k]],mul(toGL(now.rel[k]),spread(k)));
+  placeProbes();
 }
 
 // ---------- camera: orbits a body, flies between bodies ----------
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, wrap=a=>a-2*Math.PI*Math.round(a/(2*Math.PI));
 const fit=()=>Math.max(1,.95*Math.min(1.55,innerHeight/innerWidth*1.25));
-const homeDist=k=>k==='all'?far(34)*2.75*fit():k==='belt'?far(3.1)*2.75*fit():k==='sun'?HOME_DIST:rad[k]*(k==='earth'?5.6:k==='saturn'?8.2:k==='uranus'?6.6:5.0);
+const homeDist=k=>k==='all'?far(probeReach(.72+.5*scaleMix,34,150+90*scaleMix))*2.75*fit():k==='belt'?far(3.1)*2.75*fit():k==='sun'?HOME_DIST:rad[k]*(VOYAGE[k]?3.1:k==='earth'?5.6:k==='saturn'?8.2:k==='uranus'?6.6:5.0);
 const cam={az:0,el:0,dist:HOME_DIST,tdist:HOME_DIST,vaz:0,vel:0,pan:[0,0,0],home:false}; // pan: how far the scene has been moved off centre
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let focus='sun', fly=null, spin=0, time=20, sunAz0=0, eyeDir=[0,0,1], follow=true;
 const sunAz=k=>Math.atan2(-pos[k][0],-pos[k][2]);
-const viewDist=k=>homeDist(k)*(showGrav&&!wide(k)&&k!=='sun'?1.9:1);
-const topDist=k=>{ if(!wide(k)) return viewDist(k); const T=tans(); return far(k==='all'?42:3.4)/Math.min(T[0]*.9,T[1]*clamp(2*($('bar').getBoundingClientRect().top-10)/innerHeight-1,.35,.9)); }; // the whole of it, clear of the controls
-const isTop=()=>(fly&&fly.turn?fly.el:cam.el)>1.35, restEl=k=>k==='all'?.62:k==='belt'?.42:k==='sun'?.05:Math.max(showGrav?.42:0,k==='saturn'?.34:.16);
+const viewDist=k=>homeDist(k)*(showGrav&&!wide(k)&&k!=='sun'&&!VOYAGE[k]?1.9:1);
+const topDist=k=>{ if(!wide(k)) return viewDist(k); const T=tans(); return far(k==='all'?probeReach(1.5,42,260):3.4)/Math.min(T[0]*.9,T[1]*clamp(2*($('bar').getBoundingClientRect().top-10)/innerHeight-1,.35,.9)); }; // the whole of it, clear of the controls
+const isTop=()=>(fly&&fly.turn?fly.el:cam.el)>1.35, restEl=k=>k==='all'?(probesOn().length?.24:.62):k==='belt'?.42:k==='sun'?.05:Math.max(showGrav?.42:0,k==='saturn'?.34:.16);
 function setTop(v){ hideHint(); const k=v&&focus==='sun'?'all':focus; goTo(k,k===focus?1.8:2.6,{az:cam.az,el:v?1.5:restEl(k),dist:v?topDist(k):viewDist(k)}); } // from the Sun, show the whole system
 function goTo(k,secs=2.6,view){ // view: which way to arrive, {az,el,dist}
-  if(inAR) return arGo(k,view);
+  if(inAR) return arGo(k,view); if(notYet(k)) return;
   const top=!view&&isTop(); if(k===focus&&!fly&&!view){ cam.tdist=top?topDist(k):viewDist(k); cam.home=true; return; }
   const lit=!wide(k)&&k!=='sun';
   fly={from:focus,origin:fly?camTarget():null,t:0,secs:still?.01:secs,d0:cam.dist,az0:cam.az,el0:cam.el,pan0:cam.pan,az:view?view.az:lit?sunAz(k)+.78:cam.az,el:view?view.el:top?1.5:restEl(k),turn:true}; // from above, stay above
@@ -1367,7 +1374,7 @@ const pxPer=d=>innerHeight/(2*tans()[1]*d); // screen pixels per unit length at 
 const apart=k=>HOST[k]?len(sub(pos[k],pos[HOST[k]]))*pxPer(Math.max(1e-9,len(sub(pos[k],eye)))):1e9; // pixels between a moon and its planet
 function pick(x,y){ // nearest body under the pointer, forgiving for small ones
   const d=rayAt(x,y); let best=null,bs=1e9;
-  for(const k of ['sun',...ORDER]){ const c=sub(pos[k],eye), t=dot(c,d); if(t<=0||apart(k)<14||arVis(k)<.5) continue; const off=(len(sub(c,mul(d,t)))-rad[k])*pxPer(t); if(off>(inAR?24:13)) continue; const s=off>0?1+off:t/1e6; if(s<bs){ best=k; bs=s; } }
+  for(const k of ['sun',...ORDER,...probesOn()]){ const c=sub(pos[k],eye), t=dot(c,d); if(t<=0||apart(k)<14||arVis(k)<.5) continue; const off=(len(sub(c,mul(d,t)))-rad[k])*pxPer(t); if(off>(inAR?24:13)) continue; const s=off>0?1+off:t/1e6; if(s<bs){ best=k; bs=s; } }
   return best;
 }
 function poke(x,y){
@@ -1404,6 +1411,7 @@ const viewU=(u,T)=>{ gl.uniform3fv(u.uRt,K.r); gl.uniform3fv(u.uUp,K.u); gl.unif
 function drawPlanets(list,T){
   if(!list.length) return; const occs=new Float32Array(32); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);  bindTex(0,gl.TEXTURE_3D,noiseTex); gl.bindVertexArray(emptyVAO);
   for(const k of list){
+    if(VOYAGE[k]){ drawProbe(k,T); continue; }
     if(!planetTex[k]||(HOST[k]&&apart(k)<4)||arVis(k)<.01) continue; const lump=LUMPS[k], P=lump?lumpP:ringTex[k]?ringedP:planetP; if(P.ready===false) continue; const u=P.u; gl.useProgram(P.p); viewU(u,T); gl.uniform1i(u.uN,0); gl.uniform1i(u.uCol,1); gl.uniform1i(u.uNor,2); const c=sub(pos[k],eye), d=len(c), kind=KINDS[k]; if(inAR&&d<rad[k]*1.03) continue; if(dot(c,K.f)<-rad[k]*(kind===6||kind===7?2.5:1.2)) continue;
     bindTex(1,gl.TEXTURE_CUBE_MAP,planetTex[k].col); bindTex(2,gl.TEXTURE_CUBE_MAP,planetTex[k].nor);
     gl.uniform3fv(u.uCtr,c); gl.uniform1f(u.uR,Math.max(rad[k],d*(2*T[1]/H)*(HOST[k]||k==='ceres'||k==='vesta'?1.25:Math.max(1.25,2.7*H/innerHeight)))); gl.uniform1f(u.uExt,lump?1.45:kind===6?2.40:kind===7?2.06:kind===1||kind===2||kind===5||kind>=8?1.14:1.01); gl.uniform1i(u.uKind,kind);
@@ -1413,6 +1421,82 @@ function drawPlanets(list,T){
     gl.uniform1f(u.uT,kind===1?(jd%4.2/4.2)*-2*Math.PI:kind===2?(jd%61/61)*2*Math.PI:kind===4||(kind>=6&&kind<=8)?time%36:0); gl.uniformMatrix3fv(u.uRot,false,orientation(k,jd,now.T)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
 }
+
+// ---------- Voyager 1 and 2: real flight paths, trails and a small model ----------
+const PROBES=['voyager1','voyager2'], TRAIL={voyager1:[.42,.86,.46],voyager2:[.92,.46,.82]}; let showVoy=false, voyAlpha=0;
+const launched=k=>now.d>VOYAGE[k][0], probesOn=()=>showVoy&&!inAR?PROBES.filter(launched):[];
+const COAST={}; for(const k of PROBES){ // after the last table entry: an open orbit round the Sun
+  const V=VOYAGE[k], o=V.length-7, t=V[o], r=V.slice(o+1,o+4), v=V.slice(o+4,o+7), mu=.01720209895**2*1.00134, R=len(r), h=cross(r,v), e=sub(mul(cross(v,h),1/mu),mul(r,1/R)), ec=len(e), a=1/(dot(v,v)/mu-2/R), P=mul(e,1/ec), Q=norm(cross(h,P));
+  const F=Math.asinh(dot(r,Q)/(a*Math.sqrt(ec*ec-1))), n=Math.sqrt(mu/a**3); COAST[k]={t,a,ec,P,Q,n,M:ec*Math.sinh(F)-F}; }
+function voyAt(k,d){ // place, in AU from the Sun
+  const V=VOYAGE[k], last=V.length/7-1; if(d<=V[0]) return V.slice(1,4);
+  if(d>=V[last*7]){ const c=COAST[k],M=c.M+c.n*(d-c.t); let F=Math.asinh(M/c.ec); for(let i=0;i<8;i++) F-=(c.ec*Math.sinh(F)-F-M)/(c.ec*Math.cosh(F)-1); return add(mul(c.P,c.a*(c.ec-Math.cosh(F))),mul(c.Q,c.a*Math.sqrt(c.ec*c.ec-1)*Math.sinh(F))); }
+  let i=0,j=last; while(j-i>1){ const m=(i+j)>>1; if(V[m*7]<=d) i=m; else j=m; } i*=7; const b=i+7,h=V[b]-V[i],s=(d-V[i])/h,s2=s*s,s3=s2*s;
+  return [1,2,3].map(q=>(2*s3-3*s2+1)*V[i+q]+(s3-2*s2+s)*h*V[i+q+3]+(3*s2-2*s3)*V[b+q]+(s3-s2)*h*V[b+q+3]);
+}
+const onScreen=g=>{ const v=toGL(g), r=len(v); return mul(v,far(r)/r); }, PASS={earth:1.25,saturn:2.7,neptune:1.35}; // how close a flyby is drawn, in planet radii, so it clears the enlarged planet and its rings
+const NEAREST={}; for(const k of PROBES) for(const f of FLYBY[k]){ const m=homeOf(f[0],f[1]); f[3]=len(sub(add(voyAt(k,f[1]),f[2]),m))*AU/KM[f[0]]; }
+function homeOf(p,d){ const T=d/36525, m=kepler(p,T); return p==='earth'?sub(m,mul(moonFrom(T),1/82.3006)):m; }
+function voyDraw(k,d,raw=voyAt(k,d),keep=1){ // keep: how much of the detour round an enlarged planet to draw
+  const f=FLYBY[k].find(f=>Math.abs(d-f[1])<150); if(!f) return onScreen(raw);
+  const [p,t,cor,close]=f, dt=Math.abs(d-t), w=1-smooth(40,150,dt), g=add(raw,mul(cor,w)), H=onScreen(g); if(scaleMix>.999||keep<=0) return H;
+  const m=homeOf(p,d), M=onScreen(m), off=sub(H,M), h=Math.max(1e-9,len(off)), rel=toGL(sub(g,m)), l=Math.max(1e-12,len(rel)), q=Math.max(close,l*AU/KM[p]);
+  const a=rad[p]*lerpLog((PASS[p]||1.7)*Math.pow(q/close,.06),q,scaleMix)*(1-smooth(70,150,dt))*keep, n=4+60*scaleMix*scaleMix, top=Math.max(a,h), R=top*Math.pow(Math.pow(a/top,n)+Math.pow(h/top,n),1/n), u=(h/R)**2;
+  return add(M,mul(norm(add(mul(rel,(1-u)/l),mul(off,u/h))),R));
+}
+function smooth(a,b,x){ const t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); }
+const STOPS={}; for(const k of PROBES){ // when to sample the trail: densely round each flyby
+  const s=[], d0=VOYAGE[k][0]; for(const f of FLYBY[k]) for(let u=-1;u<=1;u+=1/45){ const x=Math.sinh(u*10.6)*.0075; s.push(f[1]+x); } for(let d=d0;d<d0+5200;d+=45) s.push(d); for(let x=5200;x<4e5;x*=1.09) s.push(d0+x);
+  STOPS[k]=s.filter(d=>d>=d0).sort((a,b)=>a-b); }
+const trails={}; let trailKey='';
+function placeProbes(){
+  for(const k of PROBES){ now[k]=voyAt(k,now.d); rad[k]=lerpLog(.012,.0004,scaleMix); pos[k]=launched(k)?voyDraw(k,now.d,now[k]):pos.earth; }
+}
+function drawTrails(){
+  const list=probesOn(); if(!list.length||voyAlpha*orbitAlpha<.01) return;
+  const kept=f=>+(1-smooth(20,240,now.d-f[1])).toFixed(3), key=scaleMix+':'+PROBES.map(k=>FLYBY[k].map(kept)); // a flyby long past is drawn as the smooth curve it was
+  if(key!==trailKey){ trailKey=key; for(const k of PROBES) trails[k]=STOPS[k].map(d=>{ const f=FLYBY[k].find(f=>Math.abs(d-f[1])<150); return voyDraw(k,d,undefined,f?kept(f):1); }); }
+  gl.bindBuffer(gl.ARRAY_BUFFER,lineBuf);
+  for(const k of list){ let n=0; const S=STOPS[k]; while(n<S.length&&S[n]<now.d-1e-4) n++; const P=[pos[k]]; for(let i=n-1;i>=0;i--) P.push(trails[k][i]); if(P.length<2) continue;
+    gl.uniform3fv(lineP.u.uTint,TRAIL[k].map(x=>x*orbitAlpha*voyAlpha));
+    for(let s=0;s<P.length-1;s+=SEG){ const e=Math.min(P.length-1,s+SEG); let o=0;
+      for(let i=s;i<=e;i++){ const p=sub(P[i],eye), t=norm(sub(P[Math.min(P.length-1,i+1)],P[Math.max(0,i-1)])); for(const q of [-1,1]){ lineData.set([p[0],p[1],p[2],q,t[0],t[1],t[2],.62*i/(P.length-1)],o); o+=8; } }
+      gl.bufferSubData(gl.ARRAY_BUFFER,0,lineData,0,o); gl.drawElements(gl.TRIANGLES,(e-s)*6,gl.UNSIGNED_SHORT,0); } }
+}
+const probeP=program(`uniform vec3 uCtr; uniform float uR,uExt; uniform vec3 uRt,uUp,uFw; uniform vec2 uTan,uOff; out vec3 vD;
+void main(){ vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; float d=length(uCtr),E=uR*uExt; vec3 z=uCtr/d,x=normalize(cross(abs(z.y)<.99?vec3(0,1,0):vec3(1,0,0),z)),y=cross(z,x);
+  vec3 v=uCtr+(x*q.x+y*q.y)*d*E/sqrt(max(d*d-E*E,E*E*.02))*1.02; vD=v/d; float wz=dot(v,uFw); gl_Position=vec4(dot(v,uRt)/uTan.x-uOff.x*wz,dot(v,uUp)/uTan.y-uOff.y*wz,0.,wz); }`,`
+in vec3 vD; out vec4 o; uniform vec3 uCtr,uSun,uTint; uniform float uR,uPx,uDot,uDotR,uGain; uniform mat3 uRot; float px; int mat;
+float rod(vec3 p,vec3 a,vec3 b,float r){ vec3 q=p-a,h=b-a; return length(q-h*clamp(dot(q,h)/dot(h,h),0.,1.))-max(r,px*.55); }
+float box(vec3 p,vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.); }
+float tube(vec2 p,float r,float h){ vec2 q=vec2(p.x-r,abs(p.y)-h); return length(max(q,0.))+min(max(q.x,q.y),0.); }
+void put(inout float d,float e,int m){ if(e<d){ d=e; mat=m; } }
+float map(vec3 p){ // 1 unit is about 6 m; z points at the Earth
+  float d=1e3, r=length(p.xy);
+  put(d,max((abs(p.z-1.22*r*r)-.005)/sqrt(1.+6.*r*r),r-.30),1);                                     // the dish, 3.7 m wide
+  float a=atan(p.y,p.x), s=2.0944; a=mod(a+s*.5,s)-s*.5; vec3 q=vec3(cos(a)*r,sin(a)*r,p.z); put(d,rod(q,vec3(.24,0,.07),vec3(.03,0,.215),.004),2); put(d,tube(vec2(r,p.z-.215),.036,.008),1);
+  s=.62832; a=atan(p.y,p.x); a=mod(a+s*.5,s)-s*.5; put(d,max(cos(a)*r-.142,abs(p.z+.085)-.040),3);                    // the ten-sided body
+  put(d,tube(vec2(length(p.xz-vec2(0,-.085)),p.y+.146),.027,.004),4);                                                  // the golden record
+  put(d,rod(p,vec3(-.13,0,-.10),vec3(-.60,0,-.13),.006),2); vec3 g=p-vec3(-.45,0,-.12); g.x-=clamp(floor(g.x/.095+.5),-1.,1.)*.095; put(d,tube(vec2(length(g.yz),g.x),.034,.040),5); // the nuclear batteries
+  put(d,rod(p,vec3(.13,0,-.10),vec3(.44,0,-.13),.007),2); put(d,box(p-vec3(.45,0,-.10),vec3(.030,.034,.050)),3); put(d,box(p-vec3(.30,.02,-.10),vec3(.022,.026,.022)),5); // cameras and detectors
+  put(d,rod(p,vec3(.05,.13,-.10),vec3(.62,2.03,-.18),.0055),6);                                                         // the 13 m magnetometer boom
+  put(d,rod(p,vec3(-.08,-.12,-.11),vec3(-1.24,-1.10,-.30),.002),2); put(d,rod(p,vec3(.08,-.12,-.11),vec3(1.12,-1.22,-.30),.002),2); return d; }
+void main(){ vec3 V=normalize(vD); vec4 c=vec4(0); float D=length(uCtr), off=length(cross(uCtr,V))/(uPx*D);
+  if(uDot<1.){ vec3 ro=uRot*(-uCtr)/uR, rd=uRot*V, S=uRot*uSun; float tc=-dot(ro,rd),b=length(ro+rd*tc);
+    if(tc>0.&&b<2.2){ px=uPx*tc; float w=sqrt(4.84-b*b),t=max(0.,tc-w),best=1e3; bool hit=false; for(int i=0;i<90;i++){ float d=map(ro+rd*t); best=min(best,d); if(d<max(px*.25,.0003)){ hit=true; break; } t+=d*.85; if(t>tc+w) break; }
+      float cov=hit?1.:1.-smoothstep(0.,px,best); if(cov>0.){ vec3 p=ro+rd*t; if(!hit) t=tc; map(p); int m=mat; vec2 e=vec2(max(px*.5,.0008),0.); vec3 N=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx))+1e-6);
+        vec3 k=m==1?vec3(.80,.79,.75):m==3?vec3(.24,.21,.17):m==4?vec3(.95,.62,.16):m==5?vec3(.15,.15,.16):m==6?vec3(.62,.50,.24):vec3(.45,.45,.47); float sh=1.,s=.02; for(int i=0;i<16;i++){ float d=map(p+N*.006+S*s); sh=min(sh,smoothstep(0.,1.,d*18./s)); s+=max(d,.012); if(s>1.||sh<.01) break; }
+        float nl=max(dot(N,S),0.), sp=pow(max(dot(reflect(rd,N),S),0.),24.); c=vec4(k*(nl*sh*1.15+.05+.10*max(dot(N,-rd),0.))+k*sp*sh*(m==4?2.5:.35),1.)*cov; } } }
+  float g=1.-smoothstep(uDotR*.55,uDotR,off); vec4 q=vec4(uTint*1.5+.25,1.)*g; o=mix(c,q,uDot)*uGain; if(o.a<=0.) discard; }`);
+function drawProbe(k,T){
+  const u=probeP.u, c=sub(pos[k],eye), d=len(c); if(dot(c,K.f)<-rad[k]*2.2) return; const px=2*T[1]/H, dish=.3*rad[k]/(d*px), dpr=H/innerHeight, dotR=3.1*dpr, e=norm(toGL(sub(now.earth,now[k]))), n=[0,1,0], X=norm(cross(n,e)), Y=cross(e,X);
+  gl.useProgram(probeP.p); viewU(u,T); gl.uniform3fv(u.uCtr,c); gl.uniform1f(u.uR,rad[k]); gl.uniform1f(u.uExt,Math.max(2.2,(dotR+1)*px*d/rad[k])); gl.uniform1f(u.uDot,1-smooth(2.5*dpr,6*dpr,dish)); gl.uniform1f(u.uDotR,dotR); gl.uniform1f(u.uGain,voyAlpha);
+  gl.uniform3fv(u.uSun,toGL(norm(mul(now[k],-1)))); gl.uniform3fv(u.uTint,TRAIL[k]); gl.uniformMatrix3fv(u.uRot,false,new Float32Array([X[0],Y[0],e[0],X[1],Y[1],e[1],X[2],Y[2],e[2]])); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+const probeReach=(part,least,most)=>{ const l=probesOn(); return l.length?clamp(part*Math.max(...l.map(k=>len(now[k]))),least,most):least; }; // how much farther the overview must reach, in AU
+const LAUNCH={voyager1:'5 September 1977',voyager2:'20 August 1977'};
+const notYet=k=>{ if(!VOYAGE[k]||launched(k)) return false; eclNote=NAMES[k]+' launched on '+LAUNCH[k]; eclNoteEnd=performance.now()+5000; return true; };
+function setVoy(v){ showVoy=v; $('voyager').checked=v; for(const b of document.querySelectorAll('#bodies [data-k^=voyager]')) b.hidden=!v; place(); if(v&&!probesOn().length) notYet('voyager1'); if(!inAR&&!(v&&VOYAGE[focus])) { const l=probesOn(), m=l.reduce((s,k)=>add(s,pos[k]),[0,0,0]); goTo('all',2.6,isTop()?undefined:{az:l.length?Math.atan2(m[0],m[2])+Math.PI+.5:cam.az,el:restEl('all'),dist:homeDist('all')}); } } // from the side, so one is seen climbing and the other diving
 
 // ---------- the gravity grid: a sheet that every body dents ----------
 // Real masses (GM in km3/s2, NASA JPL). A dent's depth follows how hard it is to escape from the body, GM/R, squeezed with a fifth root:
@@ -1500,7 +1584,7 @@ function render(ar){ // ar: a phone's view of the room, see startAR
   if(ar) place(); else { resize(); place(); aim(); }
   const T=tans(), sunD=len(eye), sunR=rad.sun, sunPx=H*sunR/(2*T[1]*sunD), ahead=dot(eye,K.f)<1.9&&(!ar||(sunR>.01&&sunD>sunR*1.04));
   flares.forEach((f,i)=>{ const l=f.on?level(f):0; f.l=l; flA[i]=f.on?f.age:0; flU.set(f.on?[...f.p,l]:[0,0,0,0],i*4); });
-  const order=[...ORDER].sort((a,b)=>len(sub(pos[b],eye))-len(sub(pos[a],eye))), far=order.filter(k=>len(sub(pos[k],eye))>sunD), near=order.filter(k=>!far.includes(k));
+  const order=[...ORDER,...probesOn()].sort((a,b)=>len(sub(pos[b],eye))-len(sub(pos[a],eye))), far=order.filter(k=>len(sub(pos[k],eye))>sunD), near=order.filter(k=>!far.includes(k));
   gl.bindFramebuffer(gl.FRAMEBUFFER,targets[0].f); gl.viewport(0,0,W,H); gl.disable(gl.BLEND); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE); gl.bindVertexArray(emptyVAO); if(!ar){ view={C:eye,...K}; common(skyP,T); gl.drawArrays(gl.POINTS,0,5200); }
   drawPlanets(far,T);
@@ -1522,7 +1606,7 @@ function render(ar){ // ar: a phone's view of the room, see startAR
   drawPlanets(near,T);
   nSph=0; for(const [k,r] of ['sun',...ORDER].map(k=>[k,rad[k]*pxPer(len(sub(pos[k],eye)))]).filter(v=>v[1]>.7).sort((a,b)=>b[1]-a[1]).slice(0,16)) sph.set([...sub(pos[k],eye),rad[k]],4*nSph++); if(arVis('belt')>.01) drawBelt(T);
   drawGravity(T);
-  if(orbitAlpha>.01){ gl.blendFunc(gl.ONE,gl.ONE); gl.useProgram(lineP.p); viewU(lineP.u,T); gl.uniform4fv(lineP.u.uSph,sph); gl.uniform1i(lineP.u.uNS,nSph); gl.bindVertexArray(lineVAO); ORDER.forEach(drawOrbit); }
+  if(orbitAlpha>.01){ gl.blendFunc(gl.ONE,gl.ONE); gl.useProgram(lineP.p); viewU(lineP.u,T); gl.uniform4fv(lineP.u.uSph,sph); gl.uniform1i(lineP.u.uNS,nSph); gl.bindVertexArray(lineVAO); ORDER.forEach(drawOrbit); drawTrails(); }
   // bloom pyramid
   gl.disable(gl.BLEND); gl.useProgram(downP.p); gl.uniform1i(downP.u.uS,0);
   for(let i=1;i<targets.length;i++){ const a=targets[i-1],b=targets[i]; gl.bindFramebuffer(gl.FRAMEBUFFER,b.f); gl.viewport(0,0,b.w,b.h); bindTex(0,gl.TEXTURE_2D,a.t); gl.uniform2f(downP.u.uD,1/a.w,1/a.h); tri(); }
@@ -1542,7 +1626,7 @@ let rateIx=6, rate=0, paused=false, ownRate=false;
 const wantRate=()=>paused?0:Math.sign(rateIx)*RATES[Math.abs(rateIx)][0];
 function drawRate(){ const s=$('speed'), t=RATES[Math.abs(rateIx)][1]+(rateIx<0?', backwards':''); s.value=rateIx; s.setAttribute('aria-valuetext',t); $('rate').textContent=paused?'Paused':t; $('play').setAttribute('aria-label',paused?'Play':'Pause'); $('play').classList.toggle('on',!paused); }
 function setPaused(v){ paused=v; drawRate(); }
-function suggestRate(){ if(ownRate) return; rateIx={saturn:4,mimas:4,enceladus:4,tethys:5,dione:5,rhea:5,titan:5,iapetus:6,uranus:4,miranda:5,ariel:5,umbriel:5,titania:5,oberon:5,neptune:4,proteus:4,triton:5,pluto:5,charon:5,all:8,belt:8,sun:6,mercury:6,venus:6,earth:4,moon:5,mars:4,phobos:4,deimos:5,ceres:4,vesta:4,jupiter:4,io:4,europa:5,ganymede:5,callisto:5}[focus]; drawRate(); } // a sensible pace for each view, until you pick your own
+function suggestRate(){ if(ownRate) return; rateIx={voyager1:6,voyager2:6,saturn:4,mimas:4,enceladus:4,tethys:5,dione:5,rhea:5,titan:5,iapetus:6,uranus:4,miranda:5,ariel:5,umbriel:5,titania:5,oberon:5,neptune:4,proteus:4,triton:5,pluto:5,charon:5,all:8,belt:8,sun:6,mercury:6,venus:6,earth:4,moon:5,mars:4,phobos:4,deimos:5,ceres:4,vesta:4,jupiter:4,io:4,europa:5,ganymede:5,callisto:5}[focus]; drawRate(); } // a sensible pace for each view, until you pick your own
 $('play').onclick=()=>setPaused(!paused);
 $('speed').oninput=e=>{ rateIx=+e.target.value; ownRate=true; paused=false; drawRate(); };
 let ecl=null, eclNote='', eclNoteEnd=0; // the eclipse happening at the date shown
@@ -1562,7 +1646,7 @@ const isoOf=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,16);
 $('when').onchange=e=>{ const t=Date.parse(e.target.value+'Z'); if(!isNaN(t)){ jd=t/864e5+2440587.5; keepInRange(); } };
 function keepInRange(){ if(jd>=JD_MIN&&jd<JD_MAX) return; eclNote=jd<JD_MIN?'Dates start in 1800':'Dates stop at the end of the year 3000'; eclNoteEnd=performance.now()+5000; jd=clamp(jd,JD_MIN,JD_MAX-1/1440); }
 $('now').onclick=()=>{ jd=Date.now()/864e5+2440587.5; rateIx=1; rate=1; ownRate=true; setPaused(false); };
-$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked);
+$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked); $('voyager').onchange=e=>setVoy(e.target.checked);
 function setGrav(v){ // turning it on up close: step back and up, so the dent is in view
   showGrav=v; $('gravity').checked=v; $('arGravity').setAttribute('aria-pressed',v); if(v&&!inAR&&!fly&&!wide(focus)&&focus!=='sun'&&cam.tdist<homeDist(focus)*1.5){ goTo(focus,1.8,{az:cam.az,el:Math.max(cam.el,.42)}); cam.tdist=viewDist(focus); }
 }
@@ -1603,6 +1687,8 @@ const FACTS={
   proteus:['Proteus','A dark, lumpy moon, about as big as a body can be without becoming round.',[['Diameter','about 420 km'],['Orbit','26.9 hours']]],
   triton:['Triton','It orbits backwards, so Neptune probably captured it. Nitrogen geysers leave the dark streaks.',[['Diameter','2,707 km'],['Orbit','5.9 days'],['Surface','about −235 °C']]],
   pluto:['Pluto','A dwarf planet with a bright, heart-shaped plain of frozen nitrogen.',[['Diameter','2,377 km'],['Year','248 years'],['Day','6.4 days'],['Surface','about −230 °C']]],
+  voyager1:['Voyager 1','The farthest thing people have ever made, now in the space between the stars. Drawn far larger than life.',[['Launched','5 Sep 1977'],['Passed Jupiter','5 Mar 1979'],['Passed Saturn','12 Nov 1980'],['Left the Sun’s bubble','25 Aug 2012'],['Dish','3.7 m wide']]],
+  voyager2:['Voyager 2','The only craft to have visited Uranus and Neptune. It carries a golden record of Earth’s sounds, like its twin. Drawn far larger than life.',[['Launched','20 Aug 1977'],['Passed Jupiter','9 Jul 1979'],['Passed Saturn','26 Aug 1981'],['Passed Uranus','24 Jan 1986'],['Passed Neptune','25 Aug 1989'],['Left the Sun’s bubble','5 Nov 2018']]],
   charon:['Charon','Half as wide as Pluto. The two always show each other the same face.',[['Diameter','1,212 km'],['Orbit','6.4 days']]],
   moon:['Moon','Always shows Earth the same face. The dark patches are old lava plains.',[['Diameter','3,475 km'],['Orbit','27.3 days'],['New moon to new moon','29.5 days'],['Surface','−173 to 127 °C']]],
 };
@@ -1620,12 +1706,14 @@ function liveRows(){
   if(focus==='sun'||focus==='belt') return []; const h=.02,a=solve(jd-h),b=solve(jd+h);
   if(focus==='moon'){ const m=now.rel.moon,s=now.moon, lit=(1+dot(m,s)/(len(m)*len(s)))/2, wax=solve(jd+.04), l2=(1+dot(wax.rel.moon,wax.moon)/(len(wax.rel.moon)*len(wax.moon)))/2; return [['From Earth',n0(len(m)*AU)+' km'],['Lit, seen from Earth',Math.round(lit*100)+'%, '+(l2>lit?'growing':'shrinking')],['Speed around Earth',(len(sub(b.rel.moon,a.rel.moon))*AU/(2*h*86400)).toFixed(2)+' km/s']]; }
   if(HOST[focus]){ const h=NAMES[HOST[focus]],v=now.rel[focus],s=now[HOST[focus]],q=(v[0]*s[0]+v[1]*s[1]+v[2]*s[2])/len(s),dark=q>0&&Math.sqrt(Math.max(0,len(v)**2-q*q))*AU<KM[HOST[focus]]; return [...(dark?[['Now','in '+h+(h.endsWith('s')?'’':'’s')+' shadow']]:[]),['From '+h,n0(len(v)*AU)+' km'],['Speed around '+h,(len(sub(satRel(focus,now.d+.001),satRel(focus,now.d-.001)))*AU/172.8).toFixed(2)+' km/s']]; }
+  if(VOYAGE[focus]){ const D=len(now[focus])*AU,E=len(sub(now[focus],now.earth))*AU,t=E/299792.458; return [['From the Sun',D<1e10?n0(D/1e6)+' million km':(D/1e9).toFixed(2)+' billion km'],['Signal to Earth takes',t<100?t.toFixed(1)+' seconds':t<7200?(t/60).toFixed(0)+' minutes':t<172800?(t/3600).toFixed(1)+' hours':(t/86400).toFixed(1)+' days'],['Speed',(len(sub(voyAt(focus,now.d+.005),voyAt(focus,now.d-.005)))*AU/864).toFixed(1)+' km/s']]; }
   const D=len(now[focus])*AU; return [['From the Sun',(D/1e6).toFixed(1)+' million km'],['Sunlight takes',(D/299792.458/60).toFixed(1)+' minutes'],['Speed',(len(sub(b[focus],a[focus]))*AU/(2*h*86400)).toFixed(1)+' km/s']];
 }
-const tags={}; for(const k of ['sun',...ORDER]){ const b=document.createElement('button'); b.className='tag'; b.textContent=NAMES[k]; b.onclick=()=>goTo(k); b.tabIndex=-1; $('tags').append(b); tags[k]=b; }
-const TAGS=['sun','jupiter','saturn','uranus','neptune','pluto','earth','mars','venus','mercury',...ORDER.filter(k=>HOST[k]),'ceres','vesta']; // who keeps their name when two would overlap
+const tags={}; for(const k of ['sun',...ORDER,...PROBES]){ const b=document.createElement('button'); b.className='tag'; b.textContent=NAMES[k]; b.onclick=()=>goTo(k); b.tabIndex=-1; $('tags').append(b); tags[k]=b; }
+const TAGS=['sun','voyager1','voyager2','jupiter','saturn','uranus','neptune','pluto','earth','mars','venus','mercury',...ORDER.filter(k=>HOST[k]),'ceres','vesta']; // who keeps their name when two would overlap
 function drawTags(){
-  const T=tans(), at={}; for(const k of ['sun',...ORDER]){ const c=sub(pos[k],eye), z=dot(c,K.f), r=rad[k]*pxPer(Math.max(z,1e-9)); at[k]={z,r,x:(dot(c,K.r)/(z*T[0])-(T[2]||0)+1)/2*innerWidth,y:(1-dot(c,K.u)/(z*T[1])+(T[3]||0))/2*innerHeight}; }
+  const T=tans(), at={}, craft=probesOn(); for(const k of PROBES) if(!craft.includes(k)) tags[k].style.visibility='hidden';
+  for(const k of ['sun',...ORDER,...craft]){ const c=sub(pos[k],eye), z=dot(c,K.f), r=rad[k]*pxPer(Math.max(z,1e-9)); at[k]={z,r,x:(dot(c,K.r)/(z*T[0])-(T[2]||0)+1)/2*innerWidth,y:(1-dot(c,K.u)/(z*T[1])+(T[3]||0))/2*innerHeight}; }
   const taken=[]; for(const k of [focus,...TAGS].filter((k,i,l)=>at[k]&&l.indexOf(k)===i)){ const a=at[k]; let on=showNames&&a.z>0&&a.r<innerHeight*.13&&a.x>-20&&a.x<innerWidth&&a.y>0&&a.y<innerHeight&&born>1.5;
     for(const j in at){ const b=at[j]; if(j!==k&&b.z>0&&b.z<a.z&&Math.hypot(a.x-b.x,a.y-b.y)<b.r) on=false; } if(HOST[k]){ const p=at[HOST[k]]; if(Math.hypot(a.x-p.x,a.y-p.y)<p.r+26) on=false; } if((k==='ceres'||k==='vesta')&&groupOf(focus)!=='belt') on=false; if(HOST[k]&&apart(k)<70||arVis(k)<.9||(inAR&&k===focus)) on=false;
     const tx=a.x+Math.max(3,a.r)*.75+5, ty=a.y+Math.max(3,a.r)*.6-4, wd=NAMES[k].length*8+10; if(on&&taken.some(q=>tx<q[0]+q[2]&&tx+wd>q[0]&&Math.abs(ty-q[1])<19)) on=false; if(on) taken.push([tx,ty,wd]);
@@ -1641,7 +1729,7 @@ function advance(dt){ // everything that moves, by dt real seconds
   jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ keepInRange(); setPaused(true); }
   if(!still) spin+=clamp(rate/86400/25.38*2*Math.PI,-.12,.12)*dt; // the real 25-day turn, held back at high speeds so it stays watchable
   if(scaleMix!==scaleAim){ const o=homeDist(focus), gap=scaleAim-scaleMix, step=dt*Math.min(1.2,.1+6*Math.abs(gap)); scaleMix=still||Math.abs(gap)<=step?scaleAim:scaleMix+Math.sign(gap)*step; place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; cam.pan=mul(cam.pan,q); }
-  orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
+  orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); voyAlpha+=((showVoy?1:0)-voyAlpha)*(1-Math.exp(-dt*4)); if(VOYAGE[focus]&&!inAR&&(!showVoy||notYet(focus))) goTo(showVoy?'earth':'all'); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
 }
 function frame(t){
   requestAnimationFrame(frame); if(inAR){ last=t; return; } const raw=(t-last)/1000; last=t; const dt=Math.min(raw,.05); born+=dt; if(!frozen) advance(dt); render(); drawTags(); drawEdgeTag(); const up=String(isTop()); if($('top').getAttribute('aria-pressed')!==up) $('top').setAttribute('aria-pressed',up);
@@ -1785,7 +1873,7 @@ function pace(raw){
 }
 window.arState=()=>({focus,over,unit,lift,spot,turn,rise,quality,trip:!!trip,size:sizes[focus]||1,rad:rad[focus],ringAt,log,eye,K,T:arT,eps:pos,wells,cap:arGrid().cap,edge:gravEdge});
 }
-window.sim={get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,goEclipse,get ecl(){return ecl;},get K(){return K;},get T(){return tans();},get eye(){return eye;},get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){trueScale=v;scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;cam.pan=[0,0,0];cam.home=false;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
+window.sim={setVoy,voyAt,voyDraw,PROBES,get now(){return now;},get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,goEclipse,get ecl(){return ecl;},get K(){return K;},get T(){return tans();},get eye(){return eye;},get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){scaleAim=scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;cam.pan=[0,0,0];cam.home=false;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
 document.getElementById('msg').textContent=''; document.body.classList.add('ready');
 requestAnimationFrame(t=>{ last=t; frame(t); });
 }
