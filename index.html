@@ -52,24 +52,28 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   #clock{display:flex;align-items:center;gap:8px}
   #when{height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
   #utc{font-size:13px;color:var(--dim)}
-  #now{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer} #now:hover{background:rgba(255,200,130,.12)}
+  #now,#eclipse{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer} #now:hover,#eclipse:hover{background:rgba(255,200,130,.12)}
+  #eclipse{white-space:nowrap} #eclipse::first-letter{text-transform:uppercase}
+  #ecl{left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);padding:8px 16px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--gold);font-weight:600;white-space:nowrap;pointer-events:none;backdrop-filter:blur(10px)} #ecl:empty{display:none}
   #opts{display:flex;gap:14px} #opts label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap} #opts input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
   #hint,#msg{position:fixed;left:0;right:0;text-align:center;pointer-events:none;color:#f0cfa2;text-shadow:0 0 8px #000,0 0 3px #000}
   #hint{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);transition:opacity 1.2s;font-size:14px;padding:0 16px} #msg{top:46%}
   body:not(.ready) .ui,body:not(.ready) #hint{opacity:0;pointer-events:none} .ui{transition:opacity .8s}
   @media(pointer:fine) and (min-width:701px){#bodies button{min-height:36px}#bodies{padding:5px;gap:2px}#family button{min-height:32px;padding:0 9px}}
   @media(min-width:701px){#side{max-height:calc(100vh - 32px)}#panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;min-height:0}}
-  @media(max-width:1440px) and (min-width:701px){#side{max-height:calc(100vh - 100px)}}
-  @media(max-width:1060px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
-  @media(max-width:1060px){#bar{flex-wrap:wrap;justify-content:center;row-gap:4px}#hint{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
+  @media(max-width:1680px) and (min-width:701px){#side{max-height:calc(100vh - 100px)}}
+  @media(max-width:1180px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
+  @media(max-width:1180px){#bar{flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
   @media(max-width:700px){
     #side{left:0;right:0;width:auto;top:max(8px,env(safe-area-inset-top));gap:8px}
     #bodies{display:flex;overflow-x:auto;border-radius:0;border-width:0 0 1px;padding:2px 8px;scrollbar-width:none} #bodies button{flex:none;padding:0 10px;gap:7px}
     #family{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px 6px} #family button{flex:none;min-height:44px}
     #panel{margin:0 12px;padding:9px 12px 6px;width:auto} h1{font-size:18px} #about{display:none} dl div:nth-child(n+4){display:none}
     #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:16px}
-    #hint{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 168px)}
+    #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 168px)}
   }
+  @media(max-width:429px){#eclipse span{display:none} #now,#eclipse{padding:0 9px} #clock{gap:6px} #when{padding:0 6px} #when::-webkit-calendar-picker-indicator{display:none}}
+  @media(max-width:374px){#when{letter-spacing:-.5px}}
   @media(max-height:740px) and (min-width:701px){#about,#panel dl div:nth-child(n+4){display:none}}
   #go{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--gold);color:#1c0f02;font-weight:600;cursor:pointer;white-space:nowrap} [hidden]{display:none!important}
   #note{position:fixed;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 32px));padding:16px;background:#120d10;border:1px solid var(--line);border-radius:14px} #note p{margin:0 0 12px;white-space:pre-line;font-variant-numeric:tabular-nums}
@@ -84,11 +88,12 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   #arPlay{width:48px;height:48px;flex:none;border:0;border-radius:12px;background:var(--gold);display:grid;place-items:center;cursor:pointer}
   #arPlay::before{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#1c0f02;margin-left:3px} #arPlay.on::before{width:13px;height:15px;border:solid #1c0f02;border-width:0 4.5px;margin:0}
   #arKeys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  #arCard #arEcl{color:var(--gold);font-weight:600}
   #ar .tag{padding:12px 8px}
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="3D solar system. Drag to look around, scroll to zoom, click a body to fly to it."></canvas>
+<canvas id="c" tabindex="0" aria-label="3D solar system. Drag to look around, drag with the right button to move the scene, scroll to zoom, click a body to fly to it."></canvas>
 <div id="tags"></div>
 <div id="side" class="ui">
   <nav id="bodies" aria-label="Fly to">
@@ -105,16 +110,17 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   <button id="play" class="on" aria-label="Pause"></button>
   <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-10" max="10" step="1" value="6" aria-label="Speed of time"></div>
   <button id="go" hidden>View in AR</button>
-  <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="2050-01-01T00:00" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button></div>
+  <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="2050-01-01T00:00" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
   <div id="opts"><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="scale" type="checkbox">True scale</label></div>
 </div>
-<div id="hint">Drag to look around, scroll to zoom, click a planet to fly to it</div>
+<div id="hint">Drag to look around, right-drag to move the scene, scroll to zoom, click a planet to fly to it</div>
+<div id="ecl" class="ui" role="status"></div>
 <div id="note" role="status" hidden><p></p><button>Close</button></div>
 <div id="ar">
-  <div id="arTop"><div id="arCard"><b></b><span id="arAbout"></span><span id="arDate"></span></div></div>
+  <div id="arTop"><div id="arCard"><b></b><span id="arAbout"></span><span id="arDate"></span><span id="arEcl" role="status"></span></div></div>
   <div id="arLow"><div id="tip"></div>
     <div id="arTime"><button id="arPlay" class="on" aria-label="Pause"></button><div><span id="arRate"></span><input id="arSpeed" type="range" min="-10" max="10" step="1" value="6" aria-label="Speed of time"></div></div>
-    <div id="arKeys"><button class="b" id="arAll">Whole system</button><button class="b" id="arMove">Move</button><button class="b" id="arExit">Exit AR</button></div></div>
+    <div id="arKeys"><button class="b" id="arAll">Whole system</button><button class="b" id="arEclipse">Next eclipse</button><button class="b" id="arMove">Move</button><button class="b" id="arExit">Exit AR</button></div></div>
 </div>
 <div id="msg" role="status">Lighting the star…</div>
 
@@ -746,6 +752,30 @@ function solve(jd){ // jd is UT; returns heliocentric positions, and moons relat
   return Object.assign(out,{mercury:kepler('mercury',T),venus:kepler('venus',T),earth,moonRel:moon,moon:[earth[0]+moon[0],earth[1]+moon[1],earth[2]+moon[2]]});
 }
 
+// ---------- eclipses ----------
+// Worked out from the same orbits that are drawn, so the shadow is always where the label says it is.
+const ECL_R={sun:695700,moon:1737.4,earth:6378.1};
+function eclGeo(j){ // Earth, Moon and shadow axes at a date: everything in km
+  const T=(j+69/86400-J2000)/36525, e=kepler('earth',T), D=Math.hypot(...e)*AU, s=e.map(x=>-x*AU/D), m=moonFrom(T).map(x=>x*AU), along=m[0]*s[0]+m[1]*s[1]+m[2]*s[2], f=m.map((x,i)=>x-along*s[i]);
+  return {D,s,m,along,f,off:Math.hypot(...f),turn:Math.atan2(m[1]*s[0]-m[0]*s[1],m[0]*s[0]+m[1]*s[1])};
+}
+const eclMargin=(g,solar)=>solar?ECL_R.earth+ECL_R.moon+g.along*(ECL_R.sun+ECL_R.moon)/(g.D-g.along)-g.off // km by which the Moon's outer shadow reaches Earth
+  :1.01*ECL_R.earth+g.along*(ECL_R.sun-ECL_R.earth)/g.D+ECL_R.moon-g.off; // or the Moon reaches into Earth's dark inner shadow
+function eclipseBy(j){ // the eclipse at the new or full moon nearest to a date, or null
+  let g=eclGeo(j); const solar=Math.cos(g.turn)>0, away=g=>solar?g.turn:Math.atan2(-Math.sin(g.turn),-Math.cos(g.turn));
+  for(let i=0;i<5;i++){ j-=away(g)/(2*Math.PI)*29.530589; g=eclGeo(j); } if(g.off>13500) return null;
+  let a=j-.12,b=j+.12; for(let i=0;i<26;i++){ const p=a+(b-a)*.382,q=a+(b-a)*.618; if(eclGeo(p).off<eclGeo(q).off) b=q; else a=p; } const max=(a+b)/2; g=eclGeo(max); if(eclMargin(g,solar)<=0) return null;
+  const edge=way=>{ let a=0,b=.25; for(let i=0;i<20;i++){ const c=(a+b)/2; if(eclMargin(eclGeo(max+way*c),solar)>0) a=c; else b=c; } return max+way*a; };
+  let type='Partial', at=null; const R=ECL_R.earth;
+  if(solar){ const up=g.off<R?Math.sqrt(R*R-g.off*g.off):0, core=z=>ECL_R.moon-z*(ECL_R.sun-ECL_R.moon)/(g.D-g.along), near=core(g.along-up), rim=core(g.along);
+    at=g.f.map((x,i)=>x*Math.min(1,R/g.off)+g.s[i]*up).map(x=>x/R); if(g.off<.9972*R+Math.abs(near)) type=near<0?'Annular':rim<0&&up?'Hybrid':'Total'; }
+  else if(eclMargin(g,false)>=2*ECL_R.moon) type='Total';
+  return {solar,type,max,from:edge(-1),to:edge(1),at,gamma:g.off/R}; // at: where on Earth the shadow is deepest, as a direction in ecliptic axes
+}
+function nextEclipse(j){ // the first one whose deepest moment is still to come
+  for(let t=j-1;t<JD_MAX;t+=10){ const e=eclipseBy(t); if(e&&e.max>j&&e.max<JD_MAX) return e; } return null;
+}
+
 // ---------- Earth's map: hand-placed coastlines (lon,lat), roughened into real-looking coasts by the shader ----------
 const LAND=`-6,35.8 0,36 10,37.3 11,34 10,34 15,32.3 20,31 20,32.5 23,32.6 29,31 32.5,31.2 32.6,29.9 34,26.5 35.7,23.9 37.2,21 37.4,18.7 39.5,15.5 43,12.5 43.3,11.5 45,10.5 51.2,11.9 51,10.4 49,6.5 46,2.5 42,-1 39.5,-4.5 39,-7 40.5,-10.7 40.6,-15 37,-17.7 34.8,-19.8 35.5,-23.5 32.8,-26 32.5,-28.5 30,-31.5 27,-33.6 22,-34.1 18.5,-34.2 18,-32 16.5,-28.6 14.5,-22.8 11.8,-17.5 13.5,-12.5 13,-9 12,-5.5 9,-1 9.5,2.5 9.5,4 7,4.4 4.5,6.3 1,6 -2,4.8 -4,5.2 -7.5,4.4 -11,6.8 -13.3,8.9 -15,11 -16.8,13 -17.4,14.7 -16.3,19 -17,21 -16,23.7 -14.5,26.3 -13,27.8 -10,29.5 -9.6,31.5 -7,33.5
 49.3,-12 50.4,-15.6 49.5,-18 47.5,-24.8 45.2,-25.5 43.4,-22.5 44.4,-19.8 44.3,-16.3 47.5,-14.8
@@ -1223,7 +1253,7 @@ const lerpLog=(a,b,s)=>Math.exp(mix(Math.log(a),Math.log(b),s));
 let trueScale=false, scaleMix=0;
 // AR: over=1 is the table-top layout (orbits pulled in, small planets drawn larger); arVis says how much of a body to show
 const AR_SIZE=.7; // planets and moons in AR, against their first AR size; the Sun, orbits and moon distances are not affected
-let inAR=false, over=0, arT=null, arVis=()=>1, arGo=null; const snug=()=>1-.5*over;
+let inAR=false, over=0, arT=null, arVis=()=>1, arGo=null, arFree=()=>true; const snug=()=>1-.5*over;
 const units=()=>({au:lerpLog(12,AU/KM.sun,scaleMix), earth:lerpLog(.30,KM.earth/KM.sun,scaleMix), moon:lerpLog(447,AU/KM.sun,scaleMix)});
 let U=units(), jd=Date.now()/864e5+2440587.5, now=null; const pos={}, rad={};
 const SHOWN={jupiter:.80,saturn:.674,uranus:.42,neptune:.41,phobos:.016,deimos:.011,ceres:.036,vesta:.028}; // drawn sizes that break the common ratio, or they would be specks (or giants)
@@ -1242,38 +1272,46 @@ function place(){
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, wrap=a=>a-2*Math.PI*Math.round(a/(2*Math.PI));
 const fit=()=>Math.max(1,.95*Math.min(1.55,innerHeight/innerWidth*1.25));
 const homeDist=k=>k==='all'?far(34)*2.75*fit():k==='belt'?far(3.1)*2.75*fit():k==='sun'?HOME_DIST:rad[k]*(k==='earth'?5.6:k==='saturn'?8.2:k==='uranus'?6.6:5.0);
-const cam={az:0,el:0,dist:HOME_DIST,tdist:HOME_DIST,vaz:0,vel:0};
+const cam={az:0,el:0,dist:HOME_DIST,tdist:HOME_DIST,vaz:0,vel:0,pan:[0,0,0],home:false}; // pan: how far the scene has been moved off centre
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let focus='sun', fly=null, spin=0, time=20, sunAz0=0, eyeDir=[0,0,1], follow=true;
 const sunAz=k=>Math.atan2(-pos[k][0],-pos[k][2]);
-function goTo(k,secs=2.6){
-  if(inAR) return arGo(k);
-  if(k===focus&&!fly){ cam.tdist=homeDist(k); return; }
+function goTo(k,secs=2.6,view){ // view: which way to arrive, {az,el}
+  if(inAR) return arGo(k,view);
+  if(k===focus&&!fly&&!view){ cam.tdist=homeDist(k); cam.home=true; return; }
   const lit=!wide(k)&&k!=='sun';
-  fly={from:focus,origin:fly?camTarget():null,t:0,secs:still?.01:secs,d0:cam.dist,az0:cam.az,el0:cam.el,az:lit?sunAz(k)+.78:cam.az,el:k==='all'?.62:k==='belt'?.42:k==='sun'?.05:k==='saturn'?.34:.16,turn:true};
-  focus=k; cam.tdist=homeDist(k); cam.vaz=cam.vel=0; if(lit) sunAz0=sunAz(k); suggestRate(); drawFamily(); drawPanel();
+  fly={from:focus,origin:fly?camTarget():null,t:0,secs:still?.01:secs,d0:cam.dist,az0:cam.az,el0:cam.el,pan0:cam.pan,az:view?view.az:lit?sunAz(k)+.78:cam.az,el:view?view.el:k==='all'?.62:k==='belt'?.42:k==='sun'?.05:k==='saturn'?.34:.16,turn:true};
+  cam.home=false; focus=k; cam.tdist=homeDist(k); cam.vaz=cam.vel=0; if(lit) sunAz0=sunAz(k); suggestRate(); drawFamily(); drawPanel();
   const b=document.querySelector(`#bodies [data-k=${groupOf(k)||k}]`), n=b.parentNode; n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'});
 }
 function camTarget(){ if(!fly) return pos[focus]; const e=ease(fly.t), a=fly.origin||pos[fly.from], b=pos[focus]; return [mix(a[0],b[0],e),mix(a[1],b[1],e),mix(a[2],b[2],e)]; }
 function stepCamera(dt){
   const lit=!wide(focus)&&focus!=='sun';
-  if(lit){ const a=sunAz(focus), d=wrap(a-sunAz0); sunAz0=a; cam.az+=d; if(fly) { fly.az+=d; fly.az0+=d; } } // keep the lighting steady as the planet moves along its orbit
-  if(fly){ fly.t=Math.min(1,fly.t+dt/fly.secs); const e=ease(fly.t); cam.dist=Math.exp(mix(Math.log(fly.d0),Math.log(cam.tdist),e)+Math.sin(Math.PI*e)*.0);
+  if(lit){ const a=sunAz(focus), d=wrap(a-sunAz0); sunAz0=a; cam.az+=d; cam.pan=rotY(cam.pan,d); if(fly) { fly.pan0=rotY(fly.pan0,d); fly.az+=d; fly.az0+=d; } } // keep the lighting steady as the planet moves along its orbit
+  if(fly){ fly.t=Math.min(1,fly.t+dt/fly.secs); const e=ease(fly.t); cam.dist=Math.exp(mix(Math.log(fly.d0),Math.log(cam.tdist),e)); cam.pan=mul(fly.pan0,1-e);
     if(fly.turn){ cam.az=fly.az0+wrap(fly.az-fly.az0)*e; cam.el=mix(fly.el0,fly.el,e); } if(fly.t>=1) fly=null; }
   else cam.dist*=Math.pow(cam.tdist/cam.dist,1-Math.exp(-dt*7));
+  if(cam.home){ cam.pan=mul(cam.pan,still?0:Math.exp(-dt*6)); if(len(cam.pan)<cam.dist*1e-4){ cam.pan=[0,0,0]; cam.home=false; } }
   if(!pts.size){ cam.az+=cam.vaz; cam.el=clamp(cam.el+cam.vel,-1.5,1.5); const k=Math.exp(-dt*4.5); cam.vaz*=k; cam.vel*=k; }
 }
 function axes(az,el){ const f=[-Math.cos(el)*Math.sin(az),-Math.sin(el),-Math.cos(el)*Math.cos(az)], r=[Math.cos(az),0,-Math.sin(az)]; return {f,r,u:cross(r,f)}; }
 const tans=()=>{ if(arT) return arT; const a=innerWidth/innerHeight, t=TAN/Math.min(1,a); return [t*a,t]; };
 let K=axes(0,0), eye=[0,0,HOME_DIST];
-function aim(){ K=axes(cam.az,cam.el); eye=sub(camTarget(),mul(K.f,cam.dist)); const d=len(eye); if(d<1.45) eye=mul(eye,1.45/(d||1)); eyeDir=norm(rotY(eye,-spin)); }
+function aim(){ K=axes(cam.az,cam.el); eye=sub(add(camTarget(),cam.pan),mul(K.f,cam.dist));
+  if(!fly&&len(cam.pan)) for(const k of ORDER){ const v=sub(eye,pos[k]), d=len(v), m=rad[k]*1.25; if(d<m) eye=add(pos[k],mul(v,m/(d||1))); } // a moved scene must not put you inside a planet
+  const d=len(eye); if(d<1.45) eye=mul(eye,1.45/(d||1)); eyeDir=norm(rotY(eye,-spin)); }
 
 const pts=new Map(); let moved=0,pinch=0;
-canvas.addEventListener('pointerdown',e=>{ canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]); if(pts.size===1) moved=0; else moved=99; pinch=0; canvas.classList.add('drag'); });
+function movePan(dx,dy){ // slide the scene with the pointer; a click on the body's name or button brings it back
+  if(fly) return; const s=1/pxPer(cam.dist), p=add(cam.pan,add(mul(K.r,-dx*s),mul(K.u,dy*s))), l=len(p), most=far(49)*1.5; cam.pan=l>most?mul(p,most/l):p; cam.home=false; cam.vaz=cam.vel=0; hideHint();
+}
+for(const el of [canvas,document.getElementById('tags')]) el.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{ canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]); if(pts.size===1) moved=e.button===2?99:0; else moved=99; pinch=0; canvas.classList.add('drag'); });
 canvas.addEventListener('pointermove',e=>{
   const p=pts.get(e.pointerId); if(!p){ canvas.style.cursor=pick(e.clientX,e.clientY)?'pointer':''; return; }
   const dx=e.clientX-p[0],dy=e.clientY-p[1]; p[0]=e.clientX;p[1]=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
   if(pts.size===2){ const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(pinch) zoom(pinch/d); pinch=d; return; }
+  if(e.buttons&2){ moved=99; return movePan(dx,dy); }
   if(moved<4) return; const R=rad[focus], k=Math.min(.0055,2*tans()[1]*(cam.dist-R)/(innerHeight*R)); cam.vaz=-dx*k; cam.vel=dy*k; cam.az+=cam.vaz; cam.el=clamp(cam.el+cam.vel,-1.5,1.5); if(fly) fly.turn=false; hideHint();
 });
 const up=e=>{ if(!pts.delete(e.pointerId)) return; if(!pts.size) canvas.classList.remove('drag'); if(e.type==='pointerup'&&moved<4) poke(e.clientX,e.clientY); };
@@ -1391,6 +1429,18 @@ function setPaused(v){ paused=v; drawRate(); }
 function suggestRate(){ if(ownRate) return; rateIx={saturn:4,mimas:4,enceladus:4,tethys:5,dione:5,rhea:5,titan:5,iapetus:6,uranus:4,miranda:5,ariel:5,umbriel:5,titania:5,oberon:5,neptune:4,proteus:4,triton:5,pluto:5,charon:5,all:8,belt:8,sun:6,mercury:6,venus:6,earth:4,moon:5,mars:4,phobos:4,deimos:5,ceres:4,vesta:4,jupiter:4,io:4,europa:5,ganymede:5,callisto:5}[focus]; drawRate(); } // a sensible pace for each view, until you pick your own
 $('play').onclick=()=>setPaused(!paused);
 $('speed').oninput=e=>{ rateIx=+e.target.value; ownRate=true; paused=false; drawRate(); };
+let ecl=null, eclNote='', eclNoteEnd=0; // the eclipse happening at the date shown
+function findEclipse(){ if(ecl&&jd>=ecl.from-1e-4&&jd<=ecl.to) return; const e=eclipseBy(jd); ecl=e&&jd>=e.from-1e-4&&jd<=e.to?e:null; }
+const eclText=()=>performance.now()<eclNoteEnd?eclNote:ecl&&Math.abs(rate)<22000?(ecl.solar?ecl.type+' solar eclipse on Earth':ecl.type+' eclipse of the Moon'):'';
+function goEclipse(){
+  if(!arFree()) return; hideHint(); findEclipse(); const e=nextEclipse(ecl?ecl.max+1:jd); if(!e){ eclNote='No more eclipses before 2050'; eclNoteEnd=performance.now()+4000; return; }
+  const lit=!wide(focus)&&focus!=='sun', a=lit?sunAz(focus):0; jd=Math.max(e.from,e.max-80/1440); ecl=e; place(); const d=lit?wrap(sunAz(focus)-a):0; // arrive a little before the deepest moment
+  if(inAR) arGo.turnBy(-d); else { cam.az+=d; sunAz0+=d; }
+  if(e.solar){ const n=toGL(e.at); goTo('earth',2.6,{az:Math.atan2(n[0],n[2])+.5,el:Math.asin(n[1])*.75+.12,spot:n}); } else goTo('moon',2.6,{az:sunAz('moon')+.3,el:.1,spot:norm(mul(pos.moon,-1))});
+  rateIx=3; rate=RATES[3][0]; setPaused(false); drawEclipse();
+}
+function drawEclipse(){ findEclipse(); const t=eclText(); if($('ecl').textContent!==t) $('ecl').textContent=t; }
+$('eclipse').onclick=goEclipse;
 const isoOf=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,16);
 $('when').onchange=e=>{ const t=Date.parse(e.target.value+'Z'); if(!isNaN(t)){ jd=clamp(t/864e5+2440587.5,JD_MIN,JD_MAX); } };
 $('now').onclick=()=>{ jd=Date.now()/864e5+2440587.5; rateIx=1; rate=1; ownRate=true; setPaused(false); };
@@ -1469,12 +1519,12 @@ function advance(dt){ // everything that moves, by dt real seconds
   const want=wantRate(); rate+=(want-rate)*(1-Math.exp(-dt*7)); if(Math.abs(want-rate)<Math.abs(want)*.002+(paused?RATES[Math.abs(rateIx)][0]*.02:0)+1e-3) rate=want;
   jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ jd=clamp(jd,JD_MIN,JD_MAX); setPaused(true); }
   if(!still) spin+=clamp(rate/86400/25.38*2*Math.PI,-.12,.12)*dt; // the real 25-day turn, held back at high speeds so it stays watchable
-  const aim=trueScale?1:0; if(scaleMix!==aim){ const o=homeDist(focus); scaleMix=still?aim:clamp(scaleMix+Math.sign(aim-scaleMix)*dt/2.2,0,1); place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; }
+  const aim=trueScale?1:0; if(scaleMix!==aim){ const o=homeDist(focus); scaleMix=still?aim:clamp(scaleMix+Math.sign(aim-scaleMix)*dt/2.2,0,1); place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; cam.pan=mul(cam.pan,q); }
   orbitAlpha+=((showOrbits?1:0)-orbitAlpha)*(1-Math.exp(-dt*6)); place(); if(!inAR) stepCamera(dt);
 }
 function frame(t){
   requestAnimationFrame(frame); if(inAR){ last=t; return; } const raw=(t-last)/1000; last=t; const dt=Math.min(raw,.05); born+=dt; if(!frozen) advance(dt); render(); drawTags();
-  if((uiT-=dt)<0){ uiT=.2; if(document.activeElement!==$('when')) $('when').value=isoOf(jd); drawPanel(); }
+  if((uiT-=dt)<0){ uiT=.2; if(document.activeElement!==$('when')) $('when').value=isoOf(jd); drawPanel(); drawEclipse(); }
   // auto quality: trade resolution for smoothness
   if(raw<.25){ acc+=raw; frames++; }
   if(acc>1.2){ const fps=stats.fps=frames/acc; acc=frames=0;
@@ -1487,6 +1537,7 @@ let frozen=false;
 canvas.addEventListener('webglcontextlost',e=>{ e.preventDefault(); setTimeout(()=>location.reload(),600); });
 const cube=Math.min(innerWidth,innerHeight)<600?512:1024;
 toPrepare.push(['earth',cube],['mercury',cube],['venus',cube/2],['mars',cube],['jupiter',cube],['moon',cube],['saturn',512],['uranus',256],['neptune',512],['pluto',512],['ceres',512],...['io','europa','ganymede','callisto','triton','charon'].map(k=>[k,512]),['titan',256],...Object.keys(SATS).filter(k=>!LUMPS[k]&&!['io','europa','ganymede','callisto','triton','charon','titan'].includes(k)).map(k=>[k,384]),...Object.keys(LUMPS).map(k=>[k,256]));
+if(matchMedia('(pointer:coarse)').matches) $('hint').textContent='Drag to look around, pinch to zoom, tap a planet to fly to it';
 place(); drawFamily(); drawPanel(); suggestRate(); setTimeout(hideHint,14000);
 setTimeout(()=>{ if(focus==='sun'&&!fly&&!frozen) goTo('all',4.5); },3200); // open on the Sun, then pull back to show the planets
 
@@ -1537,8 +1588,10 @@ function endAR(){
 const shows=(f,k,line)=>{ if(f==='all'||f==='sun') return (HOST[k]&&(k!=='moon'||line))?0:1; if(k==='sun'||k==='belt') return 0; const g=groupOf(f)||f; return line?(HOST[k]===g?1:0):(k===g||(HOST[k]===g&&g!=='belt')||(g==='belt'&&k===f)?1:0); };
 arVis=(k,line)=>!inAR?1:trip?mix(shows(trip.from,k,line),shows(focus,k,line),ease(trip.t)):shows(focus,k,line);
 const baseUnit=k=>k==='all'?WIDE/(12*.5*reach(38)):(GLOBE[k]||.10)/(k==='sun'?1:plain(k)), wantUnit=k=>baseUnit(k)*(sizes[k]||1);
-arGo=k=>{ if(k==='belt') k='all'; if(k===focus||!spot||trip) return; trip={from:focus,t:0,u0:unit,o0:over,l0:lift,a0:turn,da:k==='all'||k==='sun'?0:wrap(Math.atan2(viewer[0]-spot[0],viewer[2]-spot[2])+.8-Math.atan2(-pos[k][0],-pos[k][2])-turn)}; focus=k; // arrive with the sunlit side towards you
+arFree=()=>!inAR||(!!spot&&!trip);
+arGo=(k,view)=>{ if(k==='belt') k='all'; if((k===focus&&!view)||!spot||trip) return; const to=view?view.spot:mul(pos[k],-1); trip={from:focus,t:0,u0:unit,o0:over,l0:lift,a0:turn,da:k==='all'||k==='sun'?0:wrap(Math.atan2(viewer[0]-spot[0],viewer[2]-spot[2])+(view?.4:.8)-Math.atan2(to[0],to[2])-turn)}; focus=k; // arrive with the sunlit side towards you
   if(k!=='all') delete sizes[k]; suggestRate(); showUI(); tipUntil=0; };
+arGo.turnBy=a=>{ turn+=a; };
 let viewer=[0,0,1], lift=LIFT.all, pivot=[0,0,0];
 function stepTrip(dt){
   if(!trip){ unit=wantUnit(focus); over=focus==='all'?1:0; lift=liftOf(focus)*(focus==='all'?Math.sqrt(sizes.all||1):Math.max(1,sizes[focus]||1)); place(); pivot=pos[focus]; return; }
@@ -1549,11 +1602,11 @@ function stepTrip(dt){
 
 // ---------- controls ----------
 function showUI(){
-  const f=FACTS[focus]; $('arCard').firstElementChild.textContent=f[0]; $('arAbout').textContent=focus==='all'?'':focus==='sun'?f[1].replace('Click','Tap'):f[1]; $('arTop').hidden=$('arTime').hidden=!spot; $('arMove').hidden=!spot; $('arAll').hidden=!spot||focus==='all'; syncTime();
+  const f=FACTS[focus]; $('arCard').firstElementChild.textContent=f[0]; $('arAbout').textContent=focus==='all'?'':focus==='sun'?f[1].replace('Click','Tap'):f[1]; $('arTop').hidden=$('arTime').hidden=!spot; $('arMove').hidden=$('arEclipse').hidden=!spot; $('arAll').hidden=!spot||focus==='all'; syncTime();
 }
-function syncTime(){ $('arDate').textContent=isoOf(jd).slice(0,10)+(Math.abs(wantRate())<90000?', '+isoOf(jd).slice(11)+' UTC':''); $('arRate').textContent=$('rate').textContent; $('arSpeed').value=rateIx; $('arPlay').classList.toggle('on',!paused); $('arPlay').setAttribute('aria-label',paused?'Play':'Pause'); }
+function syncTime(){ drawEclipse(); $('arEcl').textContent=eclText(); $('arDate').textContent=isoOf(jd).slice(0,10)+(Math.abs(wantRate())<90000?', '+isoOf(jd).slice(11)+' UTC':''); $('arRate').textContent=$('rate').textContent; $('arSpeed').value=rateIx; $('arPlay').classList.toggle('on',!paused); $('arPlay').setAttribute('aria-label',paused?'Play':'Pause'); }
 $('arPlay').onclick=()=>{ setPaused(!paused); syncTime(); }; $('arSpeed').oninput=e=>{ rateIx=+e.target.value; ownRate=true; paused=false; drawRate(); syncTime(); };
-$('arAll').onclick=()=>arGo('all'); $('arExit').onclick=()=>session&&session.end();
+$('arEclipse').onclick=()=>{ goEclipse(); syncTime(); }; $('arAll').onclick=()=>arGo('all'); $('arExit').onclick=()=>session&&session.end();
 $('arMove').onclick=()=>{ if(anchor&&anchor.delete) anchor.delete(); spot=anchor=anchorAt=null; rise=0; for(const k in tags) tags[k].style.visibility='hidden'; showUI(); };
 const touches=new Map(); let travel=0, last2=null; // tap to pin or choose, pinch to resize, twist or drag to turn
 root.addEventListener('beforexrselect',e=>e.preventDefault());
@@ -1607,7 +1660,7 @@ function pace(raw){
 }
 window.arState=()=>({focus,over,unit,lift,spot,turn,rise,quality,trip:!!trip,size:sizes[focus]||1,rad:rad[focus],ringAt,log,eye,K,T:arT,eps:pos});
 }
-window.sim={get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){trueScale=v;scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
+window.sim={get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,goEclipse,get ecl(){return ecl;},get K(){return K;},get T(){return tans();},get eye(){return eye;},get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){trueScale=v;scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;cam.pan=[0,0,0];cam.home=false;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
 document.getElementById('msg').textContent=''; document.body.classList.add('ready');
 requestAnimationFrame(t=>{ last=t; frame(t); });
 }
