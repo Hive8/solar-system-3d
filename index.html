@@ -1387,6 +1387,7 @@ function drawPlanets(list,T){
 // at true depth the Sun's dent would be 3,000 times Earth's and nothing else would show.
 const GM={sun:132712440042,mercury:22031.87,venus:324858.59,earth:398600.44,moon:4902.8,mars:42828.37,phobos:7.087e-4,deimos:9.62e-5,ceres:62.63,vesta:17.29,jupiter:126686534,io:5959.92,europa:3202.71,ganymede:9887.83,callisto:7179.28,saturn:37931207,mimas:2.503,enceladus:7.21,tethys:41.21,dione:73.12,rhea:153.94,titan:8978.14,iapetus:120.52,uranus:5793951,miranda:4.3,ariel:83.5,umbriel:85.1,titania:226.9,oberon:205.3,neptune:6835100,proteus:2.58,triton:1428.5,pluto:869.3,charon:106.1};
 const PULL={}; for(const k in GM) PULL[k]=Math.pow(GM[k]/KM[k]/(GM.sun/KM.sun),.2); // drawn depth against the Sun's
+const HEFT={}; for(const k in GM) HEFT[k]=Math.pow(GM[k]/GM.sun,.2); // drawn width against the Sun's: by mass, squeezed the same way
 const HOLD={}; for(const k in GM) if(k!=='sun'&&!HOST[k]) HOLD[k]=ELEMENTS[k][0]*AU*Math.cbrt(GM[k]/GM.sun/3); // km: how far out it can keep a moon against the Sun's pull (Hill radius)
 const outer=k=>{ const m=(FAMILY[k]||[]); return m.length?m[m.length-1]:null; };
 const orbitKm=k=>k==='moon'?384400:SATS[k].a;
@@ -1426,12 +1427,16 @@ function drawGravity(T){
   const near=k=>wide(k)?0:G?1:1-clamp(Math.log(D/(homeDist(k)*2.6))/Math.log(7),0,1), pull=k=>Math.log(wide(k)?1:PULL[k]);
   let amp=Math.min((G?.13:.215)*D/Math.exp(fly2(pull)),3.2*Math.pow(D,.29)*(1+scaleMix*2.4*clamp(D/3000,0,1)));
   const E=G?G.E:Math.min(D*4.2,lim+len(cen)); if(G) amp=Math.min(amp,G.cap/Math.max(...['sun',...ORDER].map(k=>Math.hypot(pos[k][0]-cen[0],pos[k][2]-cen[2])<E*1.1?PULL[k]*arVis(k):1e-3))); // in AR no dent may reach the table
-  wells=['sun',...ORDER].map(k=>{ const p=pos[k], sun=k==='sun', a=arVis(k)*(HOST[k]?clamp((apart(k)-14)/40,0,1):1), w=sun?2*mix(1,.8,scaleMix)+.01*D:1.3*rad[k]+(HOST[k]?.0018:.0035)*D, edge=sun?lim*1.4:HOST[k]?Math.max(4*w,Math.min(9*rad[k],.45*len(sub(p,pos[HOST[k]])))):holdR(k), R=Math.max(edge,4*w);
-    return {name:k,k:0,x:p[0],z:p[2],w,depth:amp*PULL[k]*a,R,disc:sun?Math.min(R,3.2*w):R,a,edge:!sun&&!HOST[k]&&edge>=4*w}; }).filter(b=>b.a>.01);
+  // up close the chosen planet's dent reaches out to its edge of influence; every other dent is as wide as its mass says, so they can be compared
+  const g=k=>groupOf(k)==='belt'?k:groupOf(k)||k, close=k=>fly2(f=>wide(f)||f==='sun'||g(f)!==g(k)?0:clamp(near(f)*5,0,1)), wide0=lerpLog(66*snug(),.1*D,scaleMix), size=k=>{ const n=close(k), h=HOST[k], far=wide0*HEFT[k], low=1.3*rad[k], w1=low+.0035*D;
+    if(!h) return [lerpLog(Math.max(far/6,low),w1,n),lerpLog(Math.max(far,4*low),Math.max(holdR(k),4*w1),n)];
+    const w=Math.max(low,lerpLog(wide0*HEFT[h]/6,1.3*rad[h]+.0035*D,n)*HEFT[k]/HEFT[h]); return [w,Math.max(3*w,Math.min(6.4*w,.45*len(sub(pos[k],pos[h]))))]; };
+  wells=['sun',...ORDER].map(k=>{ const p=pos[k], sun=k==='sun', a=arVis(k)*(HOST[k]?clamp((apart(k)-14)/40,0,1):1), [w,R]=sun?[Math.max(2*mix(1,.8,scaleMix)+.01*D,wide0/15),lim*1.4]:size(k);
+    return {name:k,k:0,x:p[0],z:p[2],w,depth:amp*PULL[k]*a,R,disc:sun?Math.min(R,Math.max(3.2*w,wide0*.36*(1-close(focus)))):R,a,edge:!sun&&!HOST[k]&&Math.abs(R/holdR(k)-1)<.01}; }).filter(b=>b.a>.01);
   for(const b of wells) b.k=b.w/Math.hypot(b.R,b.w);
-  const g=k=>groupOf(k)==='belt'?k:groupOf(k)||k, base=k=>{ const n=near(k); if(!n) return 0; const h=g(k), p=pos[h]; return n*(p[1]+wells.reduce((s,b)=>s+(g(b.name)===h?0:dentAt(b,p[0],p[2])),0)); };
+  const base=k=>{ const n=near(k); if(!n) return 0; const h=g(k), p=pos[h]; return n*(p[1]+wells.reduce((s,b)=>s+(g(b.name)===h?0:dentAt(b,p[0],p[2])),0)); };
   const y0=fly2(base), sel=g(focus);
-  wells.forEach((b,i)=>{ const hi=b.edge&&b.name===sel&&b.name!=='sun'&&(!G||b.R<E*.7)?near(focus):0; gB.set([b.x-eye[0],b.z-eye[2],b.depth,b.w],i*4); gK.set([b.k,b.disc,hi,b.a],i*4); if(hi>.3) gravEdge=b; });
+  wells.forEach((b,i)=>{ const hi=b.edge&&b.name===sel&&b.name!=='sun'&&(!G||b.R<E*.7)?clamp((near(focus)-.2)*5,0,1):0; gB.set([b.x-eye[0],b.z-eye[2],b.depth,b.w],i*4); gK.set([b.k,b.disc,hi,b.a],i*4); if(hi>.3) gravEdge=b; });
   const height=(x,z)=>y0-wells.reduce((s,b)=>s+dentAt(b,x,z),0), set=P=>{ gl.useProgram(P.p); const u=P.u; viewU(u,T); gl.uniform4fv(u.uB,gB); gl.uniform4fv(u.uK,gK); gl.uniform1i(u.uNB,wells.length); gl.uniform1f(u.uBase,y0-eye[1]); gl.uniform1f(u.uAmp,amp); gl.uniform4fv(u.uSph,sph); gl.uniform1i(u.uNS,nSph); gl.uniform1f(u.uGain,gravAlpha*(G?1.5:1)); gl.uniform2f(u.uCen,cen[0]-eye[0],cen[2]-eye[2]); gl.uniform1f(u.uE,E); return u; };
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE);
   // mesh lines, relative to the centre
