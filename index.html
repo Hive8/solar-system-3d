@@ -56,6 +56,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   #eclipse{white-space:nowrap} #eclipse::first-letter{text-transform:uppercase}
   #ecl{left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);padding:8px 16px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--gold);font-weight:600;white-space:nowrap;pointer-events:none;backdrop-filter:blur(10px)} #ecl:empty{display:none}
   #opts{display:flex;gap:14px} #opts label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap} #opts input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
+  #top{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;white-space:nowrap} #top:hover{background:rgba(255,200,130,.12)} #top[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
   #hint,#msg{position:fixed;left:0;right:0;text-align:center;pointer-events:none;color:#f0cfa2;text-shadow:0 0 8px #000,0 0 3px #000}
   #hint{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);transition:opacity 1.2s;font-size:14px;padding:0 16px} #msg{top:46%}
   body:not(.ready) .ui,body:not(.ready) #hint{opacity:0;pointer-events:none} .ui{transition:opacity .8s}
@@ -70,7 +71,8 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
     #family{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px 6px} #family button{flex:none;min-height:44px}
     #panel{margin:0 12px;padding:9px 12px 6px;width:auto} h1{font-size:18px} #about{display:none} dl div:nth-child(n+4){display:none}
     #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:16px}
-    #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 168px)}
+    #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 212px)}
+    #top{position:absolute;right:0;bottom:calc(100% + 8px);background:#120d10d9}
   }
   @media(max-width:429px){#eclipse span{display:none} #now,#eclipse{padding:0 9px} #clock{gap:6px} #when{padding:0 6px} #when::-webkit-calendar-picker-indicator{display:none}}
   @media(max-width:374px){#when{letter-spacing:-.5px}}
@@ -113,7 +115,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-10" max="10" step="1" value="6" aria-label="Speed of time"></div>
   <button id="go" hidden>View in AR</button>
   <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="2050-01-01T00:00" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
-  <div id="opts"><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="scale" type="checkbox">True scale</label></div>
+  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="scale" type="checkbox">True scale</label></div>
 </div>
 <div id="hint">Drag to look around, right-drag to move the scene, scroll to zoom, click a planet to fly to it</div>
 <div id="ecl" class="ui" role="status"></div>
@@ -1279,12 +1281,15 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let focus='sun', fly=null, spin=0, time=20, sunAz0=0, eyeDir=[0,0,1], follow=true;
 const sunAz=k=>Math.atan2(-pos[k][0],-pos[k][2]);
 const viewDist=k=>homeDist(k)*(showGrav&&!wide(k)&&k!=='sun'?1.9:1);
-function goTo(k,secs=2.6,view){ // view: which way to arrive, {az,el}
+const topDist=k=>{ if(!wide(k)) return viewDist(k); const T=tans(); return far(k==='all'?42:3.4)/Math.min(T[0]*.9,T[1]*clamp(2*($('bar').getBoundingClientRect().top-10)/innerHeight-1,.35,.9)); }; // the whole of it, clear of the controls
+const isTop=()=>(fly&&fly.turn?fly.el:cam.el)>1.35, restEl=k=>k==='all'?.62:k==='belt'?.42:k==='sun'?.05:Math.max(showGrav?.42:0,k==='saturn'?.34:.16);
+function setTop(v){ hideHint(); const k=v&&focus==='sun'?'all':focus; goTo(k,k===focus?1.8:2.6,{az:cam.az,el:v?1.5:restEl(k),dist:v?topDist(k):viewDist(k)}); } // from the Sun, show the whole system
+function goTo(k,secs=2.6,view){ // view: which way to arrive, {az,el,dist}
   if(inAR) return arGo(k,view);
-  if(k===focus&&!fly&&!view){ cam.tdist=viewDist(k); cam.home=true; return; }
+  const top=!view&&isTop(); if(k===focus&&!fly&&!view){ cam.tdist=top?topDist(k):viewDist(k); cam.home=true; return; }
   const lit=!wide(k)&&k!=='sun';
-  fly={from:focus,origin:fly?camTarget():null,t:0,secs:still?.01:secs,d0:cam.dist,az0:cam.az,el0:cam.el,pan0:cam.pan,az:view?view.az:lit?sunAz(k)+.78:cam.az,el:view?view.el:k==='all'?.62:k==='belt'?.42:k==='sun'?.05:k==='saturn'?.34:.16,turn:true};
-  cam.home=false; focus=k; cam.tdist=view?homeDist(k):viewDist(k); if(showGrav&&lit&&!view) fly.el=Math.max(fly.el,.42); cam.vaz=cam.vel=0; if(lit) sunAz0=sunAz(k); suggestRate(); drawFamily(); drawPanel();
+  fly={from:focus,origin:fly?camTarget():null,t:0,secs:still?.01:secs,d0:cam.dist,az0:cam.az,el0:cam.el,pan0:cam.pan,az:view?view.az:lit?sunAz(k)+.78:cam.az,el:view?view.el:top?1.5:restEl(k),turn:true}; // from above, stay above
+  cam.home=false; focus=k; cam.tdist=view?view.dist||homeDist(k):top?topDist(k):viewDist(k); cam.vaz=cam.vel=0; if(lit) sunAz0=sunAz(k); suggestRate(); drawFamily(); drawPanel();
   const b=document.querySelector(`#bodies [data-k=${groupOf(k)||k}]`), n=b.parentNode; n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'});
 }
 function camTarget(){ if(!fly) return pos[focus]; const e=ease(fly.t), a=fly.origin||pos[fly.from], b=pos[focus]; return [mix(a[0],b[0],e),mix(a[1],b[1],e),mix(a[2],b[2],e)]; }
@@ -1518,7 +1523,7 @@ $('eclipse').onclick=goEclipse;
 const isoOf=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,16);
 $('when').onchange=e=>{ const t=Date.parse(e.target.value+'Z'); if(!isNaN(t)){ jd=clamp(t/864e5+2440587.5,JD_MIN,JD_MAX); } };
 $('now').onclick=()=>{ jd=Date.now()/864e5+2440587.5; rateIx=1; rate=1; ownRate=true; setPaused(false); };
-$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('gravity').onchange=e=>setGrav(e.target.checked);
+$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked);
 function setGrav(v){ // turning it on up close: step back and up, so the dent is in view
   showGrav=v; $('gravity').checked=v; $('arGravity').setAttribute('aria-pressed',v); if(v&&!inAR&&!fly&&!wide(focus)&&focus!=='sun'&&cam.tdist<homeDist(focus)*1.5){ goTo(focus,1.8,{az:cam.az,el:Math.max(cam.el,.42)}); cam.tdist=viewDist(focus); }
 }
@@ -1600,7 +1605,7 @@ function advance(dt){ // everything that moves, by dt real seconds
   orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
 }
 function frame(t){
-  requestAnimationFrame(frame); if(inAR){ last=t; return; } const raw=(t-last)/1000; last=t; const dt=Math.min(raw,.05); born+=dt; if(!frozen) advance(dt); render(); drawTags(); drawEdgeTag();
+  requestAnimationFrame(frame); if(inAR){ last=t; return; } const raw=(t-last)/1000; last=t; const dt=Math.min(raw,.05); born+=dt; if(!frozen) advance(dt); render(); drawTags(); drawEdgeTag(); const up=String(isTop()); if($('top').getAttribute('aria-pressed')!==up) $('top').setAttribute('aria-pressed',up);
   if((uiT-=dt)<0){ uiT=.2; if(document.activeElement!==$('when')) $('when').value=isoOf(jd); drawPanel(); drawEclipse(); }
   // auto quality: trade resolution for smoothness
   if(raw<.25){ acc+=raw; frames++; }
