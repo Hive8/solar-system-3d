@@ -55,7 +55,8 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   #now,#eclipse{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer} #now:hover,#eclipse:hover{background:rgba(255,200,130,.12)}
   #eclipse{white-space:nowrap} #eclipse::first-letter{text-transform:uppercase}
   #ecl{left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);padding:8px 16px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--gold);font-weight:600;white-space:nowrap;pointer-events:none;backdrop-filter:blur(10px)} #ecl:empty{display:none}
-  #opts{display:flex;gap:14px} #opts label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap} #opts input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
+  #opts{display:flex;align-items:center;gap:14px} #opts label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap} #opts label input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
+  #size{display:flex;flex-direction:column;width:130px} #scaleNow{font-size:13.5px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums} #scale{width:100%;height:24px;margin:0;accent-color:var(--gold);cursor:pointer}
   #top{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;white-space:nowrap} #top:hover{background:rgba(255,200,130,.12)} #top[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
   #hint,#msg{position:fixed;left:0;right:0;text-align:center;pointer-events:none;color:#f0cfa2;text-shadow:0 0 8px #000,0 0 3px #000}
   #hint{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);transition:opacity 1.2s;font-size:14px;padding:0 16px} #msg{top:46%}
@@ -63,14 +64,15 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   @media(pointer:fine) and (min-width:701px){#bodies button{min-height:36px}#bodies{padding:5px;gap:2px}#family button{min-height:32px;padding:0 9px}}
   @media(min-width:701px){#side{max-height:calc(100vh - 32px)}#panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;min-height:0}}
   @media(max-width:1680px) and (min-width:701px){#side{max-height:calc(100vh - 100px)}}
-  @media(max-width:1180px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
-  @media(max-width:1180px){#bar{flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
+  @media(max-width:1350px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
+  @media(max-width:1350px){#bar{width:max-content;flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
+  @media(max-width:930px){#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 172px)}}
   @media(max-width:700px){
     #side{left:0;right:0;width:auto;top:max(8px,env(safe-area-inset-top));gap:8px}
     #bodies{display:flex;overflow-x:auto;border-radius:0;border-width:0 0 1px;padding:2px 8px;scrollbar-width:none} #bodies button{flex:none;padding:0 10px;gap:7px}
     #family{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px 6px} #family button{flex:none;min-height:44px}
     #panel{margin:0 12px;padding:9px 12px 6px;width:auto} h1{font-size:18px} #about{display:none} dl div:nth-child(n+4){display:none}
-    #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:16px}
+    #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:12px;width:100%} #size{flex:1;width:auto;min-width:0} #scaleNow{font-size:13px}
     #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 212px)}
     #top{position:absolute;right:0;bottom:calc(100% + 8px);background:#120d10d9}
   }
@@ -115,7 +117,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-11" max="11" step="1" value="6" aria-label="Speed of time"></div>
   <button id="go" hidden>View in AR</button>
   <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="3000-12-31T23:59" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
-  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="scale" type="checkbox">True scale</label></div>
+  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><div id="size"><span id="scaleNow">True scale 0%</span><input id="scale" type="range" min="0" max="100" step="1" value="0" aria-label="From easy to see to true scale" aria-valuetext="Easy to see, not to scale"></div></div>
 </div>
 <div id="hint">Drag to look around, right-drag to move the scene, scroll to zoom, click a planet to fly to it</div>
 <div id="ecl" class="ui" role="status"></div>
@@ -1284,7 +1286,7 @@ function orientation(name,jd,T,moonDir){ // world -> body matrix; body x = prime
 }
 // Display scale. s=1: everything true. s=0: planets are drawn far larger, moons closer, everything beyond Mars pulled inwards, and Jupiter kept smaller than the Sun.
 const lerpLog=(a,b,s)=>Math.exp(mix(Math.log(a),Math.log(b),s));
-let trueScale=false, scaleMix=0;
+let scaleAim=0, scaleMix=0; // the slider's place, and the scale drawn now, which follows it
 // AR: over=1 is the table-top layout (orbits pulled in, small planets drawn larger); arVis says how much of a body to show
 const AR_SIZE=.7; // planets and moons in AR, against their first AR size; the Sun, orbits and moon distances are not affected
 let inAR=false, over=0, arT=null, arVis=()=>1, arGo=null, arGrid=null, arFree=()=>true; const snug=()=>1-.5*over;
@@ -1564,7 +1566,7 @@ $('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>show
 function setGrav(v){ // turning it on up close: step back and up, so the dent is in view
   showGrav=v; $('gravity').checked=v; $('arGravity').setAttribute('aria-pressed',v); if(v&&!inAR&&!fly&&!wide(focus)&&focus!=='sun'&&cam.tdist<homeDist(focus)*1.5){ goTo(focus,1.8,{az:cam.az,el:Math.max(cam.el,.42)}); cam.tdist=viewDist(focus); }
 }
-$('scale').onchange=e=>{ trueScale=e.target.checked; };
+$('scale').oninput=e=>{ const v=+e.target.value; scaleAim=v/100; $('scaleNow').textContent='True scale '+v+'%'; e.target.setAttribute('aria-valuetext',v===0?'Easy to see, not to scale':v===100?'True scale':v+'% of the way to true scale'); };
 document.querySelectorAll('#bodies button').forEach(b=>b.onclick=()=>goTo(b.dataset.k));
 const FACTS={
   all:['The solar system',"Orbits follow NASA's published elements, so positions are right for the date shown.",[]],
@@ -1638,7 +1640,7 @@ function advance(dt){ // everything that moves, by dt real seconds
   const want=wantRate(); rate+=(want-rate)*(1-Math.exp(-dt*7)); if(Math.abs(want-rate)<Math.abs(want)*.002+(paused?RATES[Math.abs(rateIx)][0]*.02:0)+1e-3) rate=want;
   jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ keepInRange(); setPaused(true); }
   if(!still) spin+=clamp(rate/86400/25.38*2*Math.PI,-.12,.12)*dt; // the real 25-day turn, held back at high speeds so it stays watchable
-  const aim=trueScale?1:0; if(scaleMix!==aim){ const o=homeDist(focus); scaleMix=still?aim:clamp(scaleMix+Math.sign(aim-scaleMix)*dt/2.2,0,1); place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; cam.pan=mul(cam.pan,q); }
+  if(scaleMix!==scaleAim){ const o=homeDist(focus), gap=scaleAim-scaleMix, step=dt*Math.min(1.2,.1+6*Math.abs(gap)); scaleMix=still||Math.abs(gap)<=step?scaleAim:scaleMix+Math.sign(gap)*step; place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; cam.pan=mul(cam.pan,q); }
   orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
 }
 function frame(t){
@@ -1689,7 +1691,7 @@ async function startAR(){
     layer=new XRWebGLLayer(s,gl,{alpha:true,antialias:false,depth:false,stencil:false,framebufferScaleFactor:1}); await s.updateRenderState({baseLayer:layer});
     let eyes; [refSpace,eyes]=await Promise.all([s.requestReferenceSpace('local'),s.requestReferenceSpace('viewer')]); hits=await s.requestHitTestSource({space:eyes});
     s.addEventListener('select',()=>{ if(!s.domOverlayState&&!spot) wantPin=true; }); // when there are no on-screen controls
-    was={scale,trueScale,scaleMix}; trueScale=false; scaleMix=0; fly=null; spot=anchor=anchorAt=ringAt=lastHit=trip=tapped=null; sizes={}; turn=0; rise=0; wantPin=false; xrLast=0; touches.clear();
+    was={scale,scaleAim,scaleMix}; scaleAim=scaleMix=0; fly=null; spot=anchor=anchorAt=ringAt=lastHit=trip=tapped=null; sizes={}; turn=0; rise=0; wantPin=false; xrLast=0; touches.clear();
     log={t0:performance.now(),frames:0,time:0,lost:0,wasLost:false,win:[],pins:0,anchors:false,found:0};
     inAR=true; over=1; focus='all'; suggestRate(); root.prepend($('tags')); for(const k in tags) tags[k].style.visibility='hidden'; document.documentElement.classList.add('ar'); showUI(); s.requestAnimationFrame(xrFrame);
   }catch(e){ const s=session; session=null; inAR=false; if(s) try{ await s.end(); }catch(_){ } document.documentElement.classList.remove('ar');
@@ -1697,7 +1699,7 @@ async function startAR(){
   $('go').disabled=false;
 }
 function endAR(){
-  if(!inAR) return; inAR=false; session=hits=arT=null; over=0; trueScale=was.trueScale; scaleMix=was.scaleMix; scale=was.scale; document.documentElement.classList.remove('ar'); $('side').before($('tags'));
+  if(!inAR) return; inAR=false; session=hits=arT=null; over=0; scaleAim=was.scaleAim; scaleMix=was.scaleMix; scale=was.scale; document.documentElement.classList.remove('ar'); $('side').before($('tags'));
   for(const k in tags) tags[k].style.visibility='hidden'; gravEdge=null; drawEdgeTag(); W=H=0; acc=frames=0; sim.snap(focus);
   const L=log,n=L.win.slice().sort((a,b)=>a-b),secs=L.time||1;
   note([`Time in AR: ${Math.round(secs)} s`,`Speed: ${Math.round(L.frames/secs)} frames per second on average, ${Math.round(n[Math.floor(n.length*.05)]||0)} at its slowest`,`Detail: ${Math.round(quality*100)}% of ${layer.framebufferWidth} × ${layer.framebufferHeight}`,`Tracking lost: ${L.lost} ${L.lost===1?'time':'times'}`].join('\n'));
