@@ -64,16 +64,16 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   @media(pointer:fine) and (min-width:701px){#bodies button{min-height:36px}#bodies{padding:5px;gap:2px}#family button{min-height:32px;padding:0 9px}}
   @media(min-width:701px){#side{max-height:calc(100vh - 32px)}#panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;min-height:0}}
   @media(max-width:1680px) and (min-width:701px){#side{max-height:calc(100vh - 100px)}}
-  @media(max-width:1450px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
-  @media(max-width:1450px){#bar{width:max-content;flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
+  @media(max-width:1580px) and (min-width:701px){#side{max-height:calc(100vh - 200px)}}
+  @media(max-width:1580px){#bar{width:max-content;flex-wrap:wrap;justify-content:center;row-gap:4px}#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}}
   @media(max-width:930px){#hint,#ecl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 172px)}}
   @media(max-width:700px){
     #side{left:0;right:0;width:auto;top:max(8px,env(safe-area-inset-top));gap:8px}
     #bodies{display:flex;overflow-x:auto;border-radius:0;border-width:0 0 1px;padding:2px 8px;scrollbar-width:none} #bodies button{flex:none;padding:0 10px;gap:7px}
     #family{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px 6px} #family button{flex:none;min-height:44px}
     #panel{margin:0 12px;padding:9px 12px 6px;width:auto} h1{font-size:18px} #about{display:none} dl div:nth-child(n+4){display:none}
-    #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:0 12px;width:100%;flex-wrap:wrap;justify-content:space-between} #opts label{gap:5px} #size{flex:none;width:100%;flex-direction:row;align-items:center;gap:12px;height:34px} #scaleNow{font-size:13.5px;width:112px;text-align:left} #scale{flex:1;width:auto}
-    #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 246px)}
+    #bar{width:calc(100vw - 16px);max-width:none;bottom:max(8px,env(safe-area-inset-bottom));padding:8px;gap:2px 10px} #pace{flex:1;width:auto} #clock{order:3;width:100%;justify-content:center} #when{flex:1;min-width:0;font-size:16px} #opts{order:4;gap:0 12px;width:100%;display:grid;grid-template-columns:1fr 1fr 1.25fr} #opts label{gap:5px;min-height:40px} #size{grid-column:1/-1;width:100%;flex-direction:row;align-items:center;gap:12px;height:34px} #scaleNow{font-size:13.5px;width:112px;text-align:left} #scale{flex:1;width:auto}
+    #hint,#ecl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 282px)}
     #top{position:absolute;right:0;bottom:calc(100% + 8px);background:#120d10d9}
   }
   @media(max-width:429px){#eclipse span{display:none} #now,#eclipse{padding:0 9px} #clock{gap:6px} #when{padding:0 6px} #when::-webkit-calendar-picker-indicator{display:none}}
@@ -117,7 +117,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
   <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-11" max="11" step="1" value="6" aria-label="Speed of time"></div>
   <button id="go" hidden>View in AR</button>
   <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="3000-12-31T23:59" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
-  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="voyager" type="checkbox">Voyagers</label><div id="size"><span id="scaleNow">True scale 0%</span><input id="scale" type="range" min="0" max="100" step="1" value="0" aria-label="From easy to see to true scale" aria-valuetext="Easy to see, not to scale"></div></div>
+  <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="voyager" type="checkbox">Voyagers</label><label><input id="bubble" type="checkbox">Sun’s bubble</label><div id="size"><span id="scaleNow">True scale 0%</span><input id="scale" type="range" min="0" max="100" step="1" value="0" aria-label="From easy to see to true scale" aria-valuetext="Easy to see, not to scale"></div></div>
 </div>
 <div id="hint">Drag to look around, right-drag to move the scene, scroll to zoom, click a planet to fly to it</div>
 <div id="ecl" class="ui" role="status"></div>
@@ -1275,7 +1275,7 @@ const KM={sun:695700,mercury:2439.7,venus:6051.8,earth:6371,moon:1737.4,mars:338
 const NAMES={sun:'Sun',mercury:'Mercury',venus:'Venus',earth:'Earth',moon:'Moon',mars:'Mars',phobos:'Phobos',deimos:'Deimos',ceres:'Ceres',vesta:'Vesta',jupiter:'Jupiter',io:'Io',europa:'Europa',ganymede:'Ganymede',callisto:'Callisto',saturn:'Saturn',mimas:'Mimas',enceladus:'Enceladus',tethys:'Tethys',dione:'Dione',rhea:'Rhea',titan:'Titan',iapetus:'Iapetus',uranus:'Uranus',miranda:'Miranda',ariel:'Ariel',umbriel:'Umbriel',titania:'Titania',oberon:'Oberon',neptune:'Neptune',proteus:'Proteus',triton:'Triton',pluto:'Pluto',charon:'Charon'};
 const ORDER=Object.keys(NAMES).slice(1), KINDS={saturn:6,uranus:7,neptune:8,titan:9,pluto:10,triton:10,mercury:0,venus:1,earth:2,moon:3,mars:5,jupiter:4,io:0,europa:0,ganymede:0,callisto:0,ceres:0};
 for(const k in SATS) KINDS[k]??=0;
-NAMES.voyager1='Voyager 1'; NAMES.voyager2='Voyager 2'; // spacecraft, kept apart from the bodies in ORDER
+NAMES.voyager1='Voyager 1'; NAMES.voyager2='Voyager 2'; NAMES.bubble='Edge of the Sun’s bubble'; // spacecraft, kept apart from the bodies in ORDER
 const FLAT={jupiter:.06487,saturn:.09796,uranus:.0229,neptune:.0171}; // how squashed the fast spinners are
 const LUMPS={phobos:[1.17,1.03,.82],deimos:[1.26,.97,.82],vesta:[1.09,1.06,.85],proteus:[1.04,.99,.96]}; // shapes, relative to the mean radius
 const HOST={moon:'earth'}; for(const k in SATS) HOST[k]=SATS[k].of; // what each moon circles
@@ -1314,13 +1314,13 @@ function place(){
 // ---------- camera: orbits a body, flies between bodies ----------
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, wrap=a=>a-2*Math.PI*Math.round(a/(2*Math.PI));
 const fit=()=>Math.max(1,.95*Math.min(1.55,innerHeight/innerWidth*1.25));
-const homeDist=k=>k==='all'?far(probeReach(.72+.5*scaleMix,34,150+90*scaleMix))*2.75*fit():k==='belt'?far(3.1)*2.75*fit():k==='sun'?HOME_DIST:rad[k]*(VOYAGE[k]?3.1:k==='earth'?5.6:k==='saturn'?8.2:k==='uranus'?6.6:5.0);
+const homeDist=k=>k==='all'?Math.max(bubbleDist(),far(probeReach(.72+.5*scaleMix,34,150+90*scaleMix))*2.75*fit()):k==='belt'?far(3.1)*2.75*fit():k==='sun'?HOME_DIST:rad[k]*(VOYAGE[k]?3.1:k==='earth'?5.6:k==='saturn'?8.2:k==='uranus'?6.6:5.0);
 const cam={az:0,el:0,dist:HOME_DIST,tdist:HOME_DIST,vaz:0,vel:0,pan:[0,0,0],home:false}; // pan: how far the scene has been moved off centre
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let focus='sun', fly=null, spin=0, time=20, sunAz0=0, eyeDir=[0,0,1], follow=true;
 const sunAz=k=>Math.atan2(-pos[k][0],-pos[k][2]);
 const viewDist=k=>homeDist(k)*(showGrav&&!wide(k)&&k!=='sun'&&!VOYAGE[k]?1.9:1);
-const topDist=k=>{ if(!wide(k)) return viewDist(k); const T=tans(); return far(k==='all'?probeReach(1.5,42,260):3.4)/Math.min(T[0]*.9,T[1]*clamp(2*($('bar').getBoundingClientRect().top-10)/innerHeight-1,.35,.9)); }; // the whole of it, clear of the controls
+const topDist=k=>{ if(!wide(k)) return viewDist(k); const T=tans(); return Math.max(k==='all'?bubbleDist():0,far(k==='all'?probeReach(1.5,42,260):3.4)/Math.min(T[0]*.9,T[1]*clamp(2*($('bar').getBoundingClientRect().top-10)/innerHeight-1,.35,.9))); }; // the whole of it, clear of the controls
 const isTop=()=>(fly&&fly.turn?fly.el:cam.el)>1.35, restEl=k=>k==='all'?(probesOn().length?.24:.62):k==='belt'?.42:k==='sun'?.05:Math.max(showGrav?.42:0,k==='saturn'?.34:.16);
 function setTop(v){ hideHint(); const k=v&&focus==='sun'?'all':focus; goTo(k,k===focus?1.8:2.6,{az:cam.az,el:v?1.5:restEl(k),dist:v?topDist(k):viewDist(k)}); } // from the Sun, show the whole system
 function goTo(k,secs=2.6,view){ // view: which way to arrive, {az,el,dist}
@@ -1363,7 +1363,7 @@ canvas.addEventListener('pointermove',e=>{
 });
 const up=e=>{ if(!pts.delete(e.pointerId)) return; if(!pts.size) canvas.classList.remove('drag'); if(e.type==='pointerup'&&moved<4) poke(e.clientX,e.clientY); };
 canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',up);
-const zoom=f=>{ const R=rad[focus]; cam.tdist=clamp(R+(cam.tdist-R)*f,R*(focus==='sun'||wide(focus)||LUMPS[focus]?1.6:1.28),far(49)*5); hideHint(); };
+const zoom=f=>{ const R=rad[focus]; cam.tdist=clamp(R+(cam.tdist-R)*f,R*(focus==='sun'||wide(focus)||LUMPS[focus]?1.6:1.28),Math.max(far(49)*5,wide(focus)?homeDist('all')*2:0)); hideHint(); };
 canvas.addEventListener('wheel',e=>{ e.preventDefault(); zoom(Math.exp(clamp(e.deltaY,-120,120)*.0014)); },{passive:false});
 canvas.addEventListener('keydown',e=>{
   const s=.06; if(e.key==='ArrowLeft') cam.az-=s; else if(e.key==='ArrowRight') cam.az+=s; else if(e.key==='ArrowUp') cam.el=clamp(cam.el+s,-1.5,1.5); else if(e.key==='ArrowDown') cam.el=clamp(cam.el-s,-1.5,1.5);
@@ -1498,6 +1498,21 @@ const LAUNCH={voyager1:'5 September 1977',voyager2:'20 August 1977'};
 const notYet=k=>{ if(!VOYAGE[k]||launched(k)) return false; eclNote=NAMES[k]+' launched on '+LAUNCH[k]; eclNoteEnd=performance.now()+5000; return true; };
 function setVoy(v){ showVoy=v; $('voyager').checked=v; for(const b of document.querySelectorAll('#bodies [data-k^=voyager]')) b.hidden=!v; place(); if(v&&!probesOn().length) notYet('voyager1'); if(!inAR&&!(v&&VOYAGE[focus])) { const l=probesOn(), m=l.reduce((s,k)=>add(s,pos[k]),[0,0,0]); goTo('all',2.6,isTop()?undefined:{az:l.length?Math.atan2(m[0],m[2])+Math.PI+.5:cam.az,el:restEl('all'),dist:homeDist('all')}); } } // from the side, so one is seen climbing and the other diving
 
+// ---------- the Sun's bubble: the heliopause, where the solar wind gives way to the gas between the stars ----------
+let showBub=false, bubAlpha=0, bubLines=null, bubKey=''; const NOSE=[Math.cos(.0890)*Math.cos(4.4628),Math.cos(.0890)*Math.sin(4.4628),Math.sin(.0890)]; // the way the bubble faces the gas it moves through: the wires gather there
+const bubbleAt=d=>120.3+2.27*d[2]; // AU, fitted to the two places where it has been crossed, by Voyager 1 and Voyager 2
+const bubbleOn=()=>showBub&&!inAR, bubbleDist=()=>{ if(!bubbleOn()) return 0; const T=tans(); return far(122)/Math.sin(Math.atan(Math.min(T[0]*.9,T[1]*.70))); }; // far enough back to see all of it
+const bubblePoint=d=>onScreen(mul(d,bubbleAt(d)));
+function drawBubble(){
+  if(bubAlpha<.01||inAR) return; const key=String(scaleMix)+':'+innerWidth, N=72, L=9, M=12;
+  if(key!==bubKey){ bubKey=key; bubLines=[]; const Z=NOSE,X=norm(cross([0,0,1],Z)),Y=cross(Z,X), at=(a,b)=>bubblePoint(add(mul(Z,Math.cos(a)),add(mul(X,Math.sin(a)*Math.cos(b)),mul(Y,Math.sin(a)*Math.sin(b)))));
+    for(let j=0;j<M;j++) bubLines.push(Array.from({length:N+1},(_,i)=>at(Math.PI*i/N,Math.PI*2*j/M))); for(let j=1;j<=L;j++) bubLines.push(Array.from({length:N+1},(_,i)=>at(Math.PI*j/(L+1),Math.PI*2*i/N))); }
+  const R=len(bubLines[0][0]), inside=smooth(.25,1.3,len(eye)/R), show=bubAlpha*mix(.09,.52,inside); gl.bindBuffer(gl.ARRAY_BUFFER,lineBuf); gl.uniform3fv(lineP.u.uTint,[.66,.84,1].map(x=>x*show)); // fainter when you are deep inside it
+  for(const P of bubLines){ let o=0; for(let i=0;i<=N;i++){ const p=sub(P[i],eye), t=sub(P[Math.min(N,i+1)],P[Math.max(0,i-1)]), near=-dot(p,P[i])/(len(p)*len(P[i])), f=.12+.5*(1-smooth(-.35,.35,near))*inside; for(const q of [-1,1]){ lineData.set([p[0],p[1],p[2],q,t[0],t[1],t[2],f],o); o+=8; } }
+    gl.bufferSubData(gl.ARRAY_BUFFER,0,lineData,0,o); gl.drawElements(gl.TRIANGLES,N*6,gl.UNSIGNED_SHORT,0); }
+}
+function setBub(v){ showBub=v; $('bubble').checked=v; place(); drawPanel(); if(!inAR&&(v||focus==='all')) goTo('all',2.6,isTop()?undefined:{az:cam.az,el:restEl('all'),dist:homeDist('all')}); }
+
 // ---------- the gravity grid: a sheet that every body dents ----------
 // Real masses (GM in km3/s2, NASA JPL). A dent's depth follows how hard it is to escape from the body, GM/R, squeezed with a fifth root:
 // at true depth the Sun's dent would be 3,000 times Earth's and nothing else would show.
@@ -1606,7 +1621,7 @@ function render(ar){ // ar: a phone's view of the room, see startAR
   drawPlanets(near,T);
   nSph=0; for(const [k,r] of ['sun',...ORDER].map(k=>[k,rad[k]*pxPer(len(sub(pos[k],eye)))]).filter(v=>v[1]>.7).sort((a,b)=>b[1]-a[1]).slice(0,16)) sph.set([...sub(pos[k],eye),rad[k]],4*nSph++); if(arVis('belt')>.01) drawBelt(T);
   drawGravity(T);
-  if(orbitAlpha>.01){ gl.blendFunc(gl.ONE,gl.ONE); gl.useProgram(lineP.p); viewU(lineP.u,T); gl.uniform4fv(lineP.u.uSph,sph); gl.uniform1i(lineP.u.uNS,nSph); gl.bindVertexArray(lineVAO); ORDER.forEach(drawOrbit); drawTrails(); }
+  if(orbitAlpha>.01||bubAlpha>.01){ gl.blendFunc(gl.ONE,gl.ONE); gl.useProgram(lineP.p); viewU(lineP.u,T); gl.uniform4fv(lineP.u.uSph,sph); gl.uniform1i(lineP.u.uNS,nSph); gl.bindVertexArray(lineVAO); ORDER.forEach(drawOrbit); drawTrails(); drawBubble(); }
   // bloom pyramid
   gl.disable(gl.BLEND); gl.useProgram(downP.p); gl.uniform1i(downP.u.uS,0);
   for(let i=1;i<targets.length;i++){ const a=targets[i-1],b=targets[i]; gl.bindFramebuffer(gl.FRAMEBUFFER,b.f); gl.viewport(0,0,b.w,b.h); bindTex(0,gl.TEXTURE_2D,a.t); gl.uniform2f(downP.u.uD,1/a.w,1/a.h); tri(); }
@@ -1646,7 +1661,7 @@ const isoOf=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,16);
 $('when').onchange=e=>{ const t=Date.parse(e.target.value+'Z'); if(!isNaN(t)){ jd=t/864e5+2440587.5; keepInRange(); } };
 function keepInRange(){ if(jd>=JD_MIN&&jd<JD_MAX) return; eclNote=jd<JD_MIN?'Dates start in 1800':'Dates stop at the end of the year 3000'; eclNoteEnd=performance.now()+5000; jd=clamp(jd,JD_MIN,JD_MAX-1/1440); }
 $('now').onclick=()=>{ jd=Date.now()/864e5+2440587.5; rateIx=1; rate=1; ownRate=true; setPaused(false); };
-$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked); $('voyager').onchange=e=>setVoy(e.target.checked);
+$('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked); $('voyager').onchange=e=>setVoy(e.target.checked); $('bubble').onchange=e=>setBub(e.target.checked);
 function setGrav(v){ // turning it on up close: step back and up, so the dent is in view
   showGrav=v; $('gravity').checked=v; $('arGravity').setAttribute('aria-pressed',v); if(v&&!inAR&&!fly&&!wide(focus)&&focus!=='sun'&&cam.tdist<homeDist(focus)*1.5){ goTo(focus,1.8,{az:cam.az,el:Math.max(cam.el,.42)}); cam.tdist=viewDist(focus); }
 }
@@ -1702,17 +1717,17 @@ function drawFamily(){ // the moons (or big asteroids) that belong to what you a
   const g=groupOf(focus); $('family').replaceChildren(...(g?[g,...FAMILY[g]]:[]).map(k=>{ const b=document.createElement('button'); b.dataset.k=k; b.textContent=k==='belt'?'Whole belt':NAMES[k]; b.onclick=()=>goTo(k); return b; }));
 }
 function liveRows(){
-  if(focus==='all'){ const g=k=>len(sub(now[k],now.earth))*AU/1e6; return [['Earth to Sun',(len(now.earth)*AU/1e6).toFixed(1)+' million km'],['Earth to Mars',g('mars').toFixed(1)+' million km'],['Earth to Jupiter',g('jupiter').toFixed(1)+' million km'],['Earth to Pluto',g('pluto').toFixed(0)+' million km']]; }
+  if(focus==='all'){ const g=k=>len(sub(now[k],now.earth))*AU/1e6; return [['Earth to Sun',(len(now.earth)*AU/1e6).toFixed(1)+' million km'],['Earth to Mars',g('mars').toFixed(1)+' million km'],['Earth to Jupiter',g('jupiter').toFixed(1)+' million km'],['Earth to Pluto',g('pluto').toFixed(0)+' million km'],...(showBub?[['Sun to bubble’s edge','18 billion km']]:[])]; }
   if(focus==='sun'||focus==='belt') return []; const h=.02,a=solve(jd-h),b=solve(jd+h);
   if(focus==='moon'){ const m=now.rel.moon,s=now.moon, lit=(1+dot(m,s)/(len(m)*len(s)))/2, wax=solve(jd+.04), l2=(1+dot(wax.rel.moon,wax.moon)/(len(wax.rel.moon)*len(wax.moon)))/2; return [['From Earth',n0(len(m)*AU)+' km'],['Lit, seen from Earth',Math.round(lit*100)+'%, '+(l2>lit?'growing':'shrinking')],['Speed around Earth',(len(sub(b.rel.moon,a.rel.moon))*AU/(2*h*86400)).toFixed(2)+' km/s']]; }
   if(HOST[focus]){ const h=NAMES[HOST[focus]],v=now.rel[focus],s=now[HOST[focus]],q=(v[0]*s[0]+v[1]*s[1]+v[2]*s[2])/len(s),dark=q>0&&Math.sqrt(Math.max(0,len(v)**2-q*q))*AU<KM[HOST[focus]]; return [...(dark?[['Now','in '+h+(h.endsWith('s')?'’':'’s')+' shadow']]:[]),['From '+h,n0(len(v)*AU)+' km'],['Speed around '+h,(len(sub(satRel(focus,now.d+.001),satRel(focus,now.d-.001)))*AU/172.8).toFixed(2)+' km/s']]; }
   if(VOYAGE[focus]){ const D=len(now[focus])*AU,E=len(sub(now[focus],now.earth))*AU,t=E/299792.458; return [['From the Sun',D<1e10?n0(D/1e6)+' million km':(D/1e9).toFixed(2)+' billion km'],['Signal to Earth takes',t<100?t.toFixed(1)+' seconds':t<7200?(t/60).toFixed(0)+' minutes':t<172800?(t/3600).toFixed(1)+' hours':(t/86400).toFixed(1)+' days'],['Speed',(len(sub(voyAt(focus,now.d+.005),voyAt(focus,now.d-.005)))*AU/864).toFixed(1)+' km/s']]; }
   const D=len(now[focus])*AU; return [['From the Sun',(D/1e6).toFixed(1)+' million km'],['Sunlight takes',(D/299792.458/60).toFixed(1)+' minutes'],['Speed',(len(sub(b[focus],a[focus]))*AU/(2*h*86400)).toFixed(1)+' km/s']];
 }
-const tags={}; for(const k of ['sun',...ORDER,...PROBES]){ const b=document.createElement('button'); b.className='tag'; b.textContent=NAMES[k]; b.onclick=()=>goTo(k); b.tabIndex=-1; $('tags').append(b); tags[k]=b; }
-const TAGS=['sun','voyager1','voyager2','jupiter','saturn','uranus','neptune','pluto','earth','mars','venus','mercury',...ORDER.filter(k=>HOST[k]),'ceres','vesta']; // who keeps their name when two would overlap
+const tags={}; for(const k of ['sun',...ORDER,...PROBES,'bubble']){ const b=document.createElement('button'); b.className='tag'; b.textContent=NAMES[k]; b.onclick=()=>goTo(k); b.tabIndex=-1; $('tags').append(b); tags[k]=b; }
+const TAGS=['sun','voyager1','voyager2','bubble','jupiter','saturn','uranus','neptune','pluto','earth','mars','venus','mercury',...ORDER.filter(k=>HOST[k]),'ceres','vesta']; // who keeps their name when two would overlap
 function drawTags(){
-  const T=tans(), at={}, craft=probesOn(); for(const k of PROBES) if(!craft.includes(k)) tags[k].style.visibility='hidden';
+  const T=tans(), at={}, craft=[...probesOn(),...(bubbleOn()&&focus==='all'&&!isTop()?['bubble']:[])]; if(bubbleOn()){ pos.bubble=bubblePoint([0,0,1]); rad.bubble=1e-4; } for(const k of [...PROBES,'bubble']) if(!craft.includes(k)) tags[k].style.visibility='hidden';
   for(const k of ['sun',...ORDER,...craft]){ const c=sub(pos[k],eye), z=dot(c,K.f), r=rad[k]*pxPer(Math.max(z,1e-9)); at[k]={z,r,x:(dot(c,K.r)/(z*T[0])-(T[2]||0)+1)/2*innerWidth,y:(1-dot(c,K.u)/(z*T[1])+(T[3]||0))/2*innerHeight}; }
   const taken=[]; for(const k of [focus,...TAGS].filter((k,i,l)=>at[k]&&l.indexOf(k)===i)){ const a=at[k]; let on=showNames&&a.z>0&&a.r<innerHeight*.13&&a.x>-20&&a.x<innerWidth&&a.y>0&&a.y<innerHeight&&born>1.5;
     for(const j in at){ const b=at[j]; if(j!==k&&b.z>0&&b.z<a.z&&Math.hypot(a.x-b.x,a.y-b.y)<b.r) on=false; } if(HOST[k]){ const p=at[HOST[k]]; if(Math.hypot(a.x-p.x,a.y-p.y)<p.r+26) on=false; } if((k==='ceres'||k==='vesta')&&groupOf(focus)!=='belt') on=false; if(HOST[k]&&apart(k)<70||arVis(k)<.9||(inAR&&k===focus)) on=false;
@@ -1729,7 +1744,7 @@ function advance(dt){ // everything that moves, by dt real seconds
   jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ keepInRange(); setPaused(true); }
   if(!still) spin+=clamp(rate/86400/25.38*2*Math.PI,-.12,.12)*dt; // the real 25-day turn, held back at high speeds so it stays watchable
   if(scaleMix!==scaleAim){ const o=homeDist(focus), gap=scaleAim-scaleMix, step=dt*Math.min(1.2,.1+6*Math.abs(gap)); scaleMix=still||Math.abs(gap)<=step?scaleAim:scaleMix+Math.sign(gap)*step; place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; cam.pan=mul(cam.pan,q); }
-  orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); voyAlpha+=((showVoy?1:0)-voyAlpha)*(1-Math.exp(-dt*4)); if(VOYAGE[focus]&&!inAR&&(!showVoy||notYet(focus))) goTo(showVoy?'earth':'all'); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
+  orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); bubAlpha+=((showBub?1:0)-bubAlpha)*(1-Math.exp(-dt*4)); voyAlpha+=((showVoy?1:0)-voyAlpha)*(1-Math.exp(-dt*4)); if(VOYAGE[focus]&&!inAR&&(!showVoy||notYet(focus))) goTo(showVoy?'earth':'all'); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
 }
 function frame(t){
   requestAnimationFrame(frame); if(inAR){ last=t; return; } const raw=(t-last)/1000; last=t; const dt=Math.min(raw,.05); born+=dt; if(!frozen) advance(dt); render(); drawTags(); drawEdgeTag(); const up=String(isTop()); if($('top').getAttribute('aria-pressed')!==up) $('top').setAttribute('aria-pressed',up);
@@ -1873,7 +1888,7 @@ function pace(raw){
 }
 window.arState=()=>({focus,over,unit,lift,spot,turn,rise,quality,trip:!!trip,size:sizes[focus]||1,rad:rad[focus],ringAt,log,eye,K,T:arT,eps:pos,wells,cap:arGrid().cap,edge:gravEdge});
 }
-window.sim={setVoy,voyAt,voyDraw,PROBES,get now(){return now;},get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,goEclipse,get ecl(){return ecl;},get K(){return K;},get T(){return tans();},get eye(){return eye;},get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){scaleAim=scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;cam.pan=[0,0,0];cam.home=false;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
+window.sim={setBub,bubbleAt,bubblePoint,setVoy,voyAt,voyDraw,PROBES,get now(){return now;},get left(){return bakeQueue.length+toPrepare.length*6;},loadMs:performance.now(),cam,flares,knots,CONFIG,stats,render,advance,goTo,bakeQueue,planetTex,pos,rad,step:stepFlares,goEclipse,get ecl(){return ecl;},get K(){return K;},get T(){return tans();},get eye(){return eye;},get jd(){return jd;},set jd(v){jd=v;},date(s){jd=Date.parse(s)/864e5+2440587.5;},set time(v){time=v;},freeze(v=true){frozen=v;},setScale(v){scale=v;auto=false;},trueScale(v){scaleAim=scaleMix=v?1:0;place();cam.dist=cam.tdist=homeDist(focus);},snap(k){focus=k;fly=null;cam.pan=[0,0,0];cam.home=false;place();cam.dist=cam.tdist=homeDist(k);if(!wide(k)&&k!=='sun'){cam.az=sunAz(k)+.78;sunAz0=sunAz(k);cam.el=.16;}else{cam.el=k==='all'?.62:k==='belt'?.42:0;}drawFamily();drawPanel();suggestRate();}}; // handy in the console
 document.getElementById('msg').textContent=''; document.body.classList.add('ready');
 requestAnimationFrame(t=>{ last=t; frame(t); });
 }
