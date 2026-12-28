@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solar System 3D</title>
-<meta name="claude:search" content="A 3D solar system simulator drawn live in WebGL: an animated Sun with flares, plus all eight planets, Pluto, their main moons and the asteroid belt at their real positions for any date from 1800 to 2050. Fly between bodies, speed time up or run it backwards, see real eclipses, and switch to true scale. Also: orrery, planetarium, space simulator.">
+<meta name="claude:search" content="A 3D solar system simulator drawn live in WebGL: an animated Sun with flares, plus all eight planets, Pluto, their main moons and the asteroid belt at their real positions for any date from 1800 to 3000. Fly between bodies, speed time up or run it backwards, see real eclipses, and switch to true scale. Also: orrery, planetarium, space simulator.">
 <script>
 /* iPhone and iPad: Safari has no AR of its own, so those devices go through Variant Launch.
    This is the project's SDK key. It is meant to be seen in the page, and
@@ -112,9 +112,9 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
 </div>
 <div id="bar" class="ui">
   <button id="play" class="on" aria-label="Pause"></button>
-  <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-10" max="10" step="1" value="6" aria-label="Speed of time"></div>
+  <div id="pace"><span id="rate"></span><input id="speed" type="range" min="-11" max="11" step="1" value="6" aria-label="Speed of time"></div>
   <button id="go" hidden>View in AR</button>
-  <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="2050-01-01T00:00" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
+  <div id="clock"><input id="when" type="datetime-local" min="1800-01-01T12:00" max="3000-12-31T23:59" aria-label="Date and time in UTC"><span id="utc">UTC</span><button id="now">Now</button><button id="eclipse" aria-label="Next eclipse"><span>Next </span>eclipse</button></div>
   <div id="opts"><button id="top" aria-pressed="false">Top view</button><label><input id="orbits" type="checkbox" checked>Orbits</label><label><input id="names" type="checkbox" checked>Names</label><label><input id="gravity" type="checkbox">Gravity</label><label><input id="scale" type="checkbox">True scale</label></div>
 </div>
 <div id="hint">Drag to look around, right-drag to move the scene, scroll to zoom, click a planet to fly to it</div>
@@ -123,7 +123,7 @@ if (window.isApple && window.VARIANT_LAUNCH_KEY && isSecureContext && window ===
 <div id="ar">
   <div id="arTop"><div id="arCard"><b></b><span id="arAbout"></span><span id="arDate"></span><span id="arEcl" role="status"></span></div></div>
   <div id="arLow"><div id="tip"></div>
-    <div id="arTime"><button id="arPlay" class="on" aria-label="Pause"></button><div><span id="arRate"></span><input id="arSpeed" type="range" min="-10" max="10" step="1" value="6" aria-label="Speed of time"></div></div>
+    <div id="arTime"><button id="arPlay" class="on" aria-label="Pause"></button><div><span id="arRate"></span><input id="arSpeed" type="range" min="-11" max="11" step="1" value="6" aria-label="Speed of time"></div></div>
     <div id="arKeys"><button class="b" id="arAll">Whole system</button><button class="b" id="arEclipse">Next eclipse</button><button class="b" id="arGravity" aria-pressed="false">Gravity</button><button class="b" id="arMove">Move</button><button class="b" id="arExit">Exit AR</button></div></div>
 </div>
 <div id="msg" role="status">Lighting the star…</div>
@@ -679,9 +679,9 @@ function stepFlares(dt){
 }
 
 // ---------- where everything really is ----------
-// Planets: JPL approximate Keplerian elements (1800-2050). Moon: main terms of the ELP theory, after Meeus.
+// Planets: JPL approximate Keplerian elements, the 1800-2050 set and after that the long-range set, good to the year 3000. Moon: main terms of the ELP theory, after Meeus.
 // Everything is in J2000 ecliptic coordinates, in AU, with z to the ecliptic north.
-const AU=149597870.7, D2R=Math.PI/180, J2000=2451545, JD_MIN=2378497, JD_MAX=2469807;
+const AU=149597870.7, D2R=Math.PI/180, J2000=2451545, JD_MIN=2378497, JD_MAX=Date.UTC(3001,0,1)/864e5+2440587.5;
 const ELEMENTS={ // a, e, inclination, mean longitude, longitude of perihelion, ascending node; then change per century
   mercury:[.38709927,.20563593,7.00497902,252.25032350,77.45779628,48.33076593, .00000037,.00001906,-.00594749,149472.67411175,.16047689,-.12534081],
   venus:[.72333566,.00677672,3.39467605,181.97909950,131.60246718,76.67984255, .00000390,-.00004107,-.00078890,58517.81538729,.00268329,-.27769418],
@@ -692,12 +692,31 @@ const ELEMENTS={ // a, e, inclination, mean longitude, longitude of perihelion, 
   uranus:[19.18916464,.04725744,.77263783,313.23810451,170.95427630,74.01692503, -.00196176,-.00004397,-.00242939,428.48202785,.40805281,.04240589],
   neptune:[30.06992276,.00859048,1.77004347,-55.12002969,44.96476227,131.78422574, .00026291,.00005105,.00035372,218.45945325,-.32241464,-.00508664],
   pluto:[39.48211675,.24882730,17.14001206,238.92903833,224.06891629,110.30393684, -.00031596,.00005170,.00004818,145.20780515,-.04062942,-.01183482],
-  ceres:[2.76656801,.0791380,10.584770,160.5939,153.8661,80.3708, 0,0,0,7820.6064,0,0], // the two big asteroids: mean of the 2000 and 2026 orbits
-  vesta:[2.36128520,.0901460,7.138920,234.5619,254.3113,103.8252, 0,0,0,9917.8681,0,0],
+  ceres:[2.76735868,.07787242,10.59511016,160.7434803,153.1179646,80.55422943, .000003967,-.0004484246,-.0162888,7819.47499,1.7468866,-1.4999126], // the two big asteroids: fitted to JPL Horizons, 1800-2490
+  vesta:[2.36160324,.08937834,7.13668872,234.4176878,254.2919805,103.9620762, .00000451,.0003122415,.0049563520,9918.878256,1.2171390,-.8932496],
 };
+const LONG={ // the long-range set (3000 BC - 3000 AD); the last four numbers are extra terms for the mean anomaly
+  mercury:[.38709843,.20563661,7.00559432,252.25166724,77.45771895,48.33961819, 0,.00002123,-.00590158,149472.67486623,.15940013,-.12214182],
+  venus:[.72332102,.00676399,3.39777545,181.97970850,131.76755713,76.67261496, -.00000026,-.00005107,.00043494,58517.81560260,.05679648,-.27274174],
+  earth:[1.00000018,.01673163,-.00054346,100.46691572,102.93005885,-5.11260389, -.00000003,-.00003661,-.01337178,35999.37306329,.31795260,-.24123856],
+  mars:[1.52371243,.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984, .00000097,.00009149,-.00724757,19140.29934243,.45223625,-.26852431],
+  jupiter:[5.20248019,.04853590,1.29861416,34.33479152,14.27495244,100.29282654, -.00002864,.00018026,-.00322699,3034.90371757,.18199196,.13024619, -.00012452,.06064060,-.35635438,38.35125],
+  saturn:[9.54149883,.05550825,2.49424102,50.07571329,92.86136063,113.63998702, -.00003065,-.00032044,.00451969,1222.11494724,.54179478,-.25015002, .00025899,-.13434469,.87320147,38.35125],
+  uranus:[19.18797948,.04685740,.77298127,314.20276625,172.43404441,73.96250215, -.00020455,-.00001550,-.00180155,428.49512595,.09266985,.05739699, .00058331,-.97731848,.17689245,7.67025],
+  neptune:[30.06952752,.00895439,1.77005520,304.22289287,46.68158724,131.78635853, .00006447,.00000818,.00022400,218.46515314,.01009938,-.00606302, -.00041348,.68346318,-.10162547,7.67025],
+  pluto:[39.48686035,.24885238,17.14104260,238.96535011,224.09702598,110.30167986, .00449751,.00006016,.00000501,145.18042903,-.00968827,-.00809981, -.01262724,0,0,0],
+};
+// the date used for the sky runs ahead of clock time as the Earth's spin slows: seconds, after Espenak and Meeus
+function clockLag(jd){ const y=2000+(jd-2451544.5)/365.25; return y<2026?69:y<2050?69+(y-2026):-20+32*((y-1820)/100)**2-.5628*Math.max(0,2150-y); }
+const later=T=>{ const u=Math.max(0,Math.min(1,(T-.5)*2)); return u*u*(3-2*u); }; // 2050 to 2100: over to the long-range set
+function anomaly(name,T,E0){ const E=E0||(LONG[name]&&T>.75?LONG[name]:ELEMENTS[name]), [b=0,c=0,s=0,f=0]=E.slice(12); return ((E[3]-E[4]+(E[9]-E[10])*T+b*T*T+c*Math.cos(f*T*D2R)+s*Math.sin(f*T*D2R))%360)*D2R; }
 function kepler(name,T,M){ // M overrides the mean anomaly, which is how the orbit lines are drawn
-  const E0=ELEMENTS[name], v=i=>E0[i]+E0[i+6]*T, a=v(0), e=v(1), I=v(2)*D2R, w=(v(4)-v(5))*D2R, O=v(5)*D2R;
-  if(M===undefined) M=((v(3)-v(4))%360)*D2R;
+  const u=LONG[name]?later(T):0; if(u<=0) return ellipse(ELEMENTS[name],name,T,M); const q=ellipse(LONG[name],name,T,M); if(u>=1) return q;
+  return ellipse(ELEMENTS[name],name,T,M).map((x,i)=>x+(q[i]-x)*u);
+}
+function ellipse(E0,name,T,M){
+  const v=i=>E0[i]+E0[i+6]*T, a=v(0), e=v(1), I=v(2)*D2R, w=(v(4)-v(5))*D2R, O=v(5)*D2R;
+  if(M===undefined) M=anomaly(name,T,E0);
   let E=M+e*Math.sin(M); for(let k=0;k<8;k++) E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
   const x=a*(Math.cos(E)-e), y=a*Math.sqrt(1-e*e)*Math.sin(E), cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I),sI=Math.sin(I);
   return [(cw*cO-sw*sO*cI)*x+(-sw*cO-cw*sO*cI)*y,(cw*sO+sw*cO*cI)*x+(-sw*sO+cw*cO*cI)*y,sw*sI*x+cw*sI*y];
@@ -705,11 +724,19 @@ function kepler(name,T,M){ // M overrides the mean anomaly, which is how the orb
 const MOON_L=[6288774,0,0,1,0, 1274027,2,0,-1,0, 658314,2,0,0,0, 213618,0,0,2,0, -185116,0,1,0,0, -114332,0,0,0,2, 58793,2,0,-2,0, 57066,2,-1,-1,0, 53322,2,0,1,0, 45758,2,-1,0,0, -40923,0,1,-1,0, -34720,1,0,0,0, -30383,0,1,1,0, 15327,2,0,0,-2, -12528,0,0,1,2, 10980,0,0,1,-2, 10675,4,0,-1,0, 10034,0,0,3,0];
 const MOON_B=[5128122,0,0,0,1, 280602,0,0,1,1, 277693,0,0,1,-1, 173237,2,0,0,-1, 55413,2,0,-1,1, 46271,2,0,-1,-1, 32573,2,0,0,1, 17198,0,0,2,1];
 const MOON_R=[-20905.355,0,0,1,0, -3699.111,2,0,-1,0, -2955.968,2,0,0,0, -569.925,0,0,2,0, 48.888,0,1,0,0, 246.158,2,0,-2,0, -152.138,2,-1,-1,0, -170.733,2,0,1,0, -204.586,2,-1,0,0, -129.620,0,1,-1,0, 108.743,1,0,0,0, 104.755,0,1,1,0];
+function toJ2000(v,T){ // from the ecliptic and equinox of a date to those of 2000: the ecliptic tilts a little and the equinox drifts
+  const n=(174.8764-.2416*T)*D2R, p=(1.396971*T+.0003086*T*T)*D2R, t=(.0130550*T-.0000093*T*T)*D2R, c=Math.cos(n+p),s=Math.sin(n+p), x=v[0]*c+v[1]*s, y=v[1]*c-v[0]*s, Y=y*Math.cos(t)-v[2]*Math.sin(t), C=Math.cos(n),S=Math.sin(n);
+  return [x*C-Y*S,x*S+Y*C,y*Math.sin(t)+v[2]*Math.cos(t)];
+}
+function earthFrame(jd){ // the Earth's axis and Greenwich, with the axis circling once in 26,000 years
+  const d=jd-J2000,T=d/36525,g=(280.46061837+360.98564736629*d+.000387933*T*T)%360*D2R,e=(23.4392911-.0130042*T)*D2R,f=v=>toJ2000([v[0],v[1]*Math.cos(e)+v[2]*Math.sin(e),v[2]*Math.cos(e)-v[1]*Math.sin(e)],T);
+  return {z:f([0,0,1]),x:f([Math.cos(g),Math.sin(g),0])};
+}
 function moonFrom(T){ // geocentric, AU
-  const D=(297.8501921+445267.1114034*T)*D2R, M=(357.5291092+35999.0502909*T)*D2R, N=(134.9633964+477198.8675055*T)*D2R, F=(93.2720950+483202.0175233*T)*D2R;
-  const sum=(t,f)=>{ let s=0; for(let i=0;i<t.length;i+=5) s+=t[i]*f(t[i+1]*D+t[i+2]*M+t[i+3]*N+t[i+4]*F); return s; };
-  const l=(218.3164477+481267.88123421*T-1.39697*T+sum(MOON_L,Math.sin)*1e-6)*D2R, b=sum(MOON_B,Math.sin)*1e-6*D2R, r=(385000.56+sum(MOON_R,Math.cos))/AU;
-  return [r*Math.cos(b)*Math.cos(l),r*Math.cos(b)*Math.sin(l),r*Math.sin(b)];
+  const T2=T*T, slow=1-.002516*T, D=(297.8501921+445267.1114034*T-.0018819*T2)*D2R, M=(357.5291092+35999.0502909*T-.0001536*T2)*D2R, N=(134.9633964+477198.8675055*T+.0087414*T2)*D2R, F=(93.2720950+483202.0175233*T-.0036539*T2)*D2R;
+  const sum=(t,f)=>{ let s=0; for(let i=0;i<t.length;i+=5) s+=t[i]*(t[i+2]?slow:1)*f(t[i+1]*D+t[i+2]*M+t[i+3]*N+t[i+4]*F); return s; };
+  const l=(218.3164477+481267.88123421*T-.0015786*T2+sum(MOON_L,Math.sin)*1e-6)*D2R, b=sum(MOON_B,Math.sin)*1e-6*D2R, r=(385000.56+sum(MOON_R,Math.cos))/AU;
+  return toJ2000([r*Math.cos(b)*Math.cos(l),r*Math.cos(b)*Math.sin(l),r*Math.sin(b)],T);
 }
 // Moons of Mars and Jupiter keep one face to their planet, so the published rotation models (IAU) also give their orbits.
 // distance (km), pole RA, pole Dec, prime meridian at J2000, degrees per day; then extra terms by moon
@@ -718,24 +745,26 @@ const SATS={
   phobos:{of:'mars',a:9376,e:.0151,ra:317.68,de:52.90,w:35.06,n:1128.8445850,period:.31891}, deimos:{of:'mars',a:23458,e:.0003,ra:316.65,de:53.52,w:79.41,n:285.1618970,period:1.26244},
   io:{of:'jupiter',a:421800,e:.0041,ra:268.05,de:64.50,w:200.39,n:203.4889538,period:1.769138}, europa:{of:'jupiter',a:671100,e:.0094,ra:268.08,de:64.51,w:36.022,n:101.3747235,period:3.551181},
   ganymede:{of:'jupiter',a:1070400,e:.0013,ra:268.20,de:64.57,w:44.064,n:50.3176081,period:7.154553}, callisto:{of:'jupiter',a:1882700,e:.0074,ra:268.72,de:64.83,w:259.51,n:21.5710715,period:16.689017},
-  mimas:{of:'saturn',a:185540,ra:40.66,de:83.52,w:333.46,n:381.9945550,fit:[6.909,-0.597,2.344,-2.798,-0.6952]}, enceladus:{of:'saturn',a:238040,ra:40.66,de:83.52,w:6.32,n:262.7318996,fit:[-4.122,-0.042,-0.47,-0.259,-0.2796]}, tethys:{of:'saturn',a:294670,ra:40.66,de:83.52,w:8.95,n:190.6979085,fit:[-0.621,0.044,0.044,-0.211,-0.6404]},
-  dione:{of:'saturn',a:377420,ra:40.66,de:83.52,w:357.6,n:131.5349316,fit:[-0.756,-0.04,0.136,0.212,0.2828]}, rhea:{of:'saturn',a:527070,ra:40.38,de:83.55,w:235.16,n:79.6900478,fit:[-2.777,-0.066,0.036,-0.107,0.4596]}, titan:{of:'saturn',a:1221870,ra:39.4827,de:83.4279,w:186.5855,n:22.5769768,fit:[2.073,-0.031,1.872,2.712,-0.2528]}, iapetus:{of:'saturn',a:3560840,ra:318.16,de:75.03,w:355.2,n:4.5379572,fit:[-3.721,3.599,3.239,0.294,-0.654]},
-  miranda:{of:'uranus',a:129900,ra:257.43,de:-15.08,w:30.70,n:-254.6906892,fit:[0.655,0.984,-0.049,-0.147,0.0548]}, ariel:{of:'uranus',a:190900,ra:257.43,de:-15.10,w:156.22,n:-142.8356681,fit:[0.716,0.563,0.008,-0.145,0.2496]}, umbriel:{of:'uranus',a:266000,ra:257.43,de:-15.10,w:108.05,n:-86.8688923,fit:[0.731,0.668,0.071,0.437,0.008]}, titania:{of:'uranus',a:436300,ra:257.43,de:-15.10,w:77.74,n:-41.3514316,fit:[0.722,0.611,-0.12,-0.162,0.0036]}, oberon:{of:'uranus',a:583500,ra:257.43,de:-15.10,w:6.77,n:-26.7394932,fit:[0.69,0.401,0.116,-0.049,-0.0]},
-  proteus:{of:'neptune',a:117647,ra:299.27,de:42.91,w:93.38,n:320.7654228,fit:[0.795,7.732,-0.013,-0.055,0.0768]}, triton:{of:'neptune',a:354759,ra:299.36,de:41.17,w:296.53,n:-61.2572637,fit:[2.741,0.101,-0.014,0.005,0.0012]}, charon:{of:'pluto',a:19596,ra:132.993,de:-6.163,w:122.695,n:56.3625225,fit:[1.429,0.284,-0.016,0.01,-0.0]},
+  mimas:{of:'saturn',a:185540,ra:40.66,de:83.52,w:333.46,n:381.9945550,fit:[6.7889,-2.1835,0,1.9310,.3222,1.00097]}, enceladus:{of:'saturn',a:238040,ra:40.66,de:83.52,w:6.32,n:262.7318996,fit:[-4.1198,-.0618,0,.5291,.0969,.33796]}, tethys:{of:'saturn',a:294670,ra:40.66,de:83.52,w:8.95,n:190.6979085,fit:[-.6459,.0931,-.0282,-.0239,.1086,.18345]},
+  dione:{of:'saturn',a:377420,ra:40.66,de:83.52,w:357.6,n:131.5349316,fit:[-.7552,-.0359,-.0120,.1986,-.1544,.08425]}, rhea:{of:'saturn',a:527070,ra:40.38,de:83.55,w:235.16,n:79.6900478,fit:[-2.7751,-.0633,-.0218,-.0990,-.0523,.00141]}, titan:{of:'saturn',a:1221870,ra:39.4827,de:83.4279,w:186.5855,n:22.5769768,fit:[2.0744,-.0255,-.0040,-3.1649,.9411,.001403]}, iapetus:{of:'saturn',a:3560840,ra:318.1907,de:75.0395,w:355.2,n:4.5379572,fit:[-3.8591,9.7515,0,-2.8563,-1.5821,.000289]},
+  miranda:{of:'uranus',a:129900,ra:257.43,de:-15.08,w:30.70,n:-254.6906892,fit:[.6241,1.0237,.3111,-.0479,-.1467,.054867]}, ariel:{of:'uranus',a:190900,ra:257.43,de:-15.10,w:156.22,n:-142.8356681,fit:[.6930,.5752,.2935,.0698,-.1232,.0171]}, umbriel:{of:'uranus',a:266000,ra:257.43,de:-15.10,w:108.05,n:-86.8688923,fit:[.7300,.6671,.0219,.0859,.4348,.007881]}, titania:{of:'uranus',a:436300,ra:257.43,de:-15.10,w:77.74,n:-41.3514316,fit:[.7238,.6097,.0023,-.0777,-.1431,.001107]}, oberon:{of:'uranus',a:583500,ra:257.43,de:-15.10,w:6.77,n:-26.7394932,fit:[.6925,.3961,.0005,.1178,-.0586,.001172]},
+  proteus:{of:'neptune',a:117647,ra:299.27,de:42.91,w:93.38,n:320.7654228,fit:[.7947,7.7339,0,-.0128,-.0547,.076825]}, triton:{of:'neptune',a:354759,ra:299.36,de:41.17,w:296.53,n:-61.2572637,fit:[2.7408,.1097,0,-.0137,.0046,.00112]}, charon:{of:'pluto',a:19596,ra:132.993,de:-6.163,w:122.695,n:56.3625225,fit:[1.4285,.2858,0,-.0158,.0096,0]},
 };
 for(const k in SATS) SATS[k].period??=360/Math.abs(SATS[k].n);
 function frameOf(ra,de,w){ // pole and prime meridian directions, ecliptic
   const a=ra*D2R,e=de*D2R,c=Math.cos(w%360*D2R),s=Math.sin(w%360*D2R),p=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)],n=[-Math.sin(a),Math.cos(a),0],m=[p[1]*n[2]-p[2]*n[1],p[2]*n[0]-p[0]*n[2],p[0]*n[1]-p[1]*n[0]];
   return {z:eqToEcl(p),x:eqToEcl([0,1,2].map(i=>n[i]*c+m[i]*s))};
 }
+const IAPETUS=frameOf(283.456,78.8403,0).z;
 function satFrame(name,d,dw=0){ // d: days from J2000
   const o=SATS[name],T=d/36525,S=x=>Math.sin(x*D2R),C=x=>Math.cos(x*D2R); let {ra,de,w}=o; w+=o.n*d;
   if(name==='phobos'){ const m=169.51-.4357640*d,q=8.864*T*T; w+=q+.122+6.338*T+3.731*T*T-1.42*S(m); ra+=-.108*T+1.79*S(m); de+=-.061*T-1.08*C(m); }
   if(name==='deimos'){ const m=53.47-.0181510*d; w+=-.520*T*T-2.58*S(m)+.19*C(m); ra+=-.108*T+2.98*S(m); de+=-.061*T-1.78*C(m); }
-  if(name==='mimas'){ const p=177.40-36505.5*T,q=316.45+506.2*T; ra+=13.56*S(p); de-=1.53*C(p); w+=-13.48*S(p)-44.85*S(q); }
+  if(name==='mimas'){ const p=177.40-36505.5*T; ra+=13.56*S(p); de-=1.53*C(p); w+=-13.48*S(p)-33.6704*S(509.5*T)+27.4665*C(509.5*T)+.334*S(1528.5*T)+.6459*C(1528.5*T); } // pulled back and forth by Tethys, fitted to Horizons
   if(name==='tethys'){ const p=300-7225.9*T,q=316.45+506.2*T; ra+=9.66*S(p); de-=1.09*C(p); w+=-9.60*S(p)+2.23*S(q); }
   if(name==='rhea'){ const p=345.2-1016.3*T; ra+=3.10*S(p); de-=.35*C(p); w-=3.08*S(p); }
-  if(name==='iapetus'){ ra-=3.949*T; de-=1.143*T; }
+  if(name==='iapetus'){ // its orbit wobbles round a fixed axis once in 3,500 years
+    const f=frameOf(ra,de,w+dw),k=IAPETUS,c=C(-10.172*T),s=S(-10.172*T),turn=v=>{ const h=(k[0]*v[0]+k[1]*v[1]+k[2]*v[2])*(1-c); return [v[0]*c+(k[1]*v[2]-k[2]*v[1])*s+k[0]*h,v[1]*c+(k[2]*v[0]-k[0]*v[2])*s+k[1]*h,v[2]*c+(k[0]*v[1]-k[1]*v[0])*s+k[2]*h]; }; return {z:turn(f.z),x:turn(f.x)}; }
   if(name==='miranda'){ const p=102.23-2024.22*T; ra+=4.41*S(p)-.04*S(2*p); de+=4.25*C(p)-.02*C(2*p); w+=1.15*S(p)-1.27*S(316.41+2863.96*T); }
   if(name==='triton'){ const p=177.85+52.316*T; [32.35,6.28,2.08,.74,.28,.11,.07].forEach((k,i)=>ra-=k*S(p*(i+1))); [22.55,2.10,.55,.16,.05,.02].forEach((k,i)=>de+=k*C(p*(i+1))); [22.25,6.73,2.05,.74,.28,.11,.05].forEach((k,i)=>w+=k*S(p*(i+1))); }
   return frameOf(ra,de,w+dw);
@@ -744,12 +773,13 @@ function satRel(name,d){ // from the planet to its moon, AU
   const o=SATS[name],S=x=>Math.sin(x*D2R),C=x=>Math.cos(x*D2R),T=d/36525,t=d+1544.5; let dw=0,r=o.a/AU; // t: days from the epoch of the Galilean theory
   const l1=106.07719+203.488955790*t,l2=175.73161+101.374724735*t,l3=120.55883+50.317609207*t,l4=84.44459+21.571071177*t,p3=188.184037+.00712733949*t,p4=335.286807+.00184*t; // mutual pulls: arguments after Lieske and Meeus, sizes fitted to JPL Horizons positions for 1950-2047
   if(name==='io') dw=-.437+.166*T+.366*S(2*(l1-l2))+.300*C(2*(l1-l2)); if(name==='europa') dw=-1.537+.031*T-1.001*S(2*(l2-l3))-.358*C(2*(l2-l3)); if(name==='ganymede') dw=-2.409+.165*C(l3-p3)-.052*S(l3-p4)+.070*C(l3-p4); if(name==='callisto') dw=.860+.051*T-.684*S(l4-p4)+.497*C(l4-p4);
-  if(name==='phobos'){ const M=192.93+1128.4096700*d+8.864*d*d/36525/36525; dw=1.73*S(M); r*=1-.0151*Math.cos(M*D2R); }
-  if(o.fit){ const [c0,c1,s1,k1,q]=o.fit,M=(Math.abs(o.n)-q)*d; dw=c0+c1*T+s1*S(M)+k1*C(M); } // offsets and ellipse, fitted to JPL Horizons
+  if(name==='phobos'){ const M=192.93+1128.4096700*d+8.864*d*d/36525/36525, M2=M+.000318*d; dw=1.684*S(M2)-.027*C(M2)-.004+.029*T-.0033*T*T; r*=1-.0151*C(M2); }
+  if(name==='deimos') dw=-.275*T+.5235*T*T;
+  if(o.fit){ const [c0,c1,c2,s1,k1,q]=o.fit,M=(Math.abs(o.n)-q)*d; dw=c0+c1*T+c2*T*T+s1*S(M)+k1*C(M); r*=1-Math.sign(o.n)*(s1*C(M)-k1*S(M))*D2R/2; } // offsets and ellipse, fitted to JPL Horizons
   return satFrame(name,d,dw).x.map(v=>-v*r);
 }
 function solve(jd){ // jd is UT; returns heliocentric positions, and moons relative to their planet in rel
-  const d=jd+69/86400-J2000, T=d/36525, moon=moonFrom(T), b=kepler('earth',T), k=1/82.3006;
+  const d=jd+clockLag(jd)/86400-J2000, T=d/36525, moon=moonFrom(T), b=kepler('earth',T), k=1/82.3006;
   const earth=[b[0]-moon[0]*k,b[1]-moon[1]*k,b[2]-moon[2]*k];
   const out={T,d,mars:kepler('mars',T),jupiter:kepler('jupiter',T),saturn:kepler('saturn',T),uranus:kepler('uranus',T),neptune:kepler('neptune',T),pluto:kepler('pluto',T),ceres:kepler('ceres',T),vesta:kepler('vesta',T),rel:{moon}};
   for(const k in SATS){ const v=out.rel[k]=satRel(k,d), p=out[SATS[k].of]; out[k]=[p[0]+v[0],p[1]+v[1],p[2]+v[2]]; }
@@ -760,7 +790,7 @@ function solve(jd){ // jd is UT; returns heliocentric positions, and moons relat
 // Worked out from the same orbits that are drawn, so the shadow is always where the label says it is.
 const ECL_R={sun:695700,moon:1737.4,earth:6378.1};
 function eclGeo(j){ // Earth, Moon and shadow axes at a date: everything in km
-  const T=(j+69/86400-J2000)/36525, e=kepler('earth',T), D=Math.hypot(...e)*AU, s=e.map(x=>-x*AU/D), m=moonFrom(T).map(x=>x*AU), along=m[0]*s[0]+m[1]*s[1]+m[2]*s[2], f=m.map((x,i)=>x-along*s[i]);
+  const T=(j+clockLag(j)/86400-J2000)/36525, e=kepler('earth',T), D=Math.hypot(...e)*AU, s=e.map(x=>-x*AU/D), m=moonFrom(T).map(x=>x*AU), along=m[0]*s[0]+m[1]*s[1]+m[2]*s[2], f=m.map((x,i)=>x-along*s[i]);
   return {D,s,m,along,f,off:Math.hypot(...f),turn:Math.atan2(m[1]*s[0]-m[0]*s[1],m[0]*s[0]+m[1]*s[1])};
 }
 const eclMargin=(g,solar)=>solar?ECL_R.earth+ECL_R.moon+g.along*(ECL_R.sun+ECL_R.moon)/(g.D-g.along)-g.off // km by which the Moon's outer shadow reaches Earth
@@ -1246,8 +1276,8 @@ const toGL=v=>[v[0],v[2],-v[1]]; // ecliptic north becomes screen up
 const rotY=(v,a)=>[v[0]*Math.cos(a)+v[2]*Math.sin(a),v[1],-v[0]*Math.sin(a)+v[2]*Math.cos(a)];
 const SPINS={mercury:[281.01,61.41,329.5988,6.1385108],venus:[272.76,67.16,160.20,-1.4813688],mars:[317.68,52.89,176.63,350.89198226],jupiter:[268.06,64.50,284.95,870.5360000],ceres:[291.42,66.76,170.65,952.1532],vesta:[309.03,42.24,285.39,1617.3329428],saturn:[40.589,83.537,38.90,810.7939024],uranus:[257.311,-15.175,203.81,-501.1600928],neptune:[299.33,42.95,253.18,536.3128492],pluto:[132.993,-6.163,302.695,56.3625225]}; // IAU pole (RA, Dec) and rotation
 function orientation(name,jd,T,moonDir){ // world -> body matrix; body x = prime meridian, z = north pole
-  let z,x; const d=jd+69/86400-J2000;
-  if(name==='earth'){ const g=(280.46061837+360.98564736629*(jd-J2000)-1.2812*T)%360*D2R; z=eqToEcl([0,0,1]); x=eqToEcl([Math.cos(g),Math.sin(g),0]); }
+  let z,x; const d=jd+clockLag(jd)/86400-J2000;
+  if(name==='earth') ({x,z}=earthFrame(jd));
   else if(name==='moon'){ const l=(218.3164477+481267.88123421*T-1.39697*T+180)%360*D2R; z=[0,0,1]; x=[Math.cos(l),Math.sin(l),0]; } // mean motion, so the real libration shows
   else if(SATS[name]) ({x,z}=satFrame(name,d)); else { const [ra,de,w0,w1]=SPINS[name]; ({x,z}=frameOf(ra,de,w0+w1*d)); }
   const X=toGL(x), Z=toGL(z), Y=cross(Z,X); return new Float32Array([X[0],Y[0],Z[0],X[1],Y[1],Z[1],X[2],Y[2],Z[2]]);
@@ -1355,7 +1385,7 @@ function orbitPoints(name){ // from the body backwards through one full lap, den
   const out=[], T=now.T;
   if(SATS[name]){ const p=pos[HOST[name]],s=spread(name); for(let i=0;i<=SEG;i++) out.push(add(p,mul(toGL(satRel(name,now.d-SATS[name].period*i/SEG)),s))); return out; }
   if(name==='moon'){ for(let i=0;i<=SEG;i++){ const u=i/SEG, m=moonFrom(T-27.4*u/36525); out.push(add(pos.earth,mul(toGL(m),U.moon))); } return out; }
-  const E=ELEMENTS[name], M0=((E[3]-E[4]+(E[9]-E[10])*T)%360)*D2R, at=M=>{ const v=toGL(kepler(name,T,M)),r=len(v); return mul(v,far(r)/r); }, off=sub(pos[name],at(M0));
+  const M0=anomaly(name,T), at=M=>{ const v=toGL(kepler(name,T,M)),r=len(v); return mul(v,far(r)/r); }, off=sub(pos[name],at(M0));
   for(let i=0;i<=SEG;i++){ const u=i/SEG, w=u-Math.sin(2*Math.PI*u)/(2*Math.PI)*.93; out.push(add(off,at(M0-2*Math.PI*w))); } return out;
 }
 function drawOrbit(name){
@@ -1505,7 +1535,7 @@ function render(ar){ // ar: a phone's view of the room, see startAR
 
 // ---------- controls ----------
 const $=id=>document.getElementById(id);
-const RATES=[[0,'Stopped'],[1,'Real time'],[60,'1 minute per second'],[600,'10 minutes per second'],[3600,'1 hour per second'],[21600,'6 hours per second'],[86400,'1 day per second'],[259200,'3 days per second'],[864000,'10 days per second'],[2592000,'30 days per second'],[31557600,'1 year per second']];
+const RATES=[[0,'Stopped'],[1,'Real time'],[60,'1 minute per second'],[600,'10 minutes per second'],[3600,'1 hour per second'],[21600,'6 hours per second'],[86400,'1 day per second'],[259200,'3 days per second'],[864000,'10 days per second'],[2592000,'30 days per second'],[31557600,'1 year per second'],[315576000,'10 years per second']];
 let rateIx=6, rate=0, paused=false, ownRate=false;
 const wantRate=()=>paused?0:Math.sign(rateIx)*RATES[Math.abs(rateIx)][0];
 function drawRate(){ const s=$('speed'), t=RATES[Math.abs(rateIx)][1]+(rateIx<0?', backwards':''); s.value=rateIx; s.setAttribute('aria-valuetext',t); $('rate').textContent=paused?'Paused':t; $('play').setAttribute('aria-label',paused?'Play':'Pause'); $('play').classList.toggle('on',!paused); }
@@ -1517,7 +1547,8 @@ let ecl=null, eclNote='', eclNoteEnd=0; // the eclipse happening at the date sho
 function findEclipse(){ if(ecl&&jd>=ecl.from-1e-4&&jd<=ecl.to) return; const e=eclipseBy(jd); ecl=e&&jd>=e.from-1e-4&&jd<=e.to?e:null; }
 const eclText=()=>performance.now()<eclNoteEnd?eclNote:ecl&&Math.abs(rate)<22000?(ecl.solar?ecl.type+' solar eclipse on Earth':ecl.type+' eclipse of the Moon'):'';
 function goEclipse(){
-  if(!arFree()) return; hideHint(); findEclipse(); const e=nextEclipse(ecl?ecl.max+1:jd); if(!e){ eclNote='No more eclipses before 2050'; eclNoteEnd=performance.now()+4000; return; }
+  if(!arFree()) return; hideHint(); findEclipse(); const e=nextEclipse(ecl?ecl.max+1:jd); if(!e){ eclNote='No more eclipses before 3001'; eclNoteEnd=performance.now()+4000; return; }
+  eclNoteEnd=0;
   const lit=!wide(focus)&&focus!=='sun', a=lit?sunAz(focus):0; jd=Math.max(e.from,e.max-80/1440); ecl=e; place(); const d=lit?wrap(sunAz(focus)-a):0; // arrive a little before the deepest moment
   if(inAR) arGo.turnBy(-d); else { cam.az+=d; sunAz0+=d; }
   if(e.solar){ const n=toGL(e.at); goTo('earth',2.6,{az:Math.atan2(n[0],n[2])+.5,el:Math.asin(n[1])*.75+.12,spot:n}); } else goTo('moon',2.6,{az:sunAz('moon')+.3,el:.1,spot:norm(mul(pos.moon,-1))});
@@ -1526,7 +1557,8 @@ function goEclipse(){
 function drawEclipse(){ findEclipse(); const t=eclText(); if($('ecl').textContent!==t) $('ecl').textContent=t; }
 $('eclipse').onclick=goEclipse;
 const isoOf=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,16);
-$('when').onchange=e=>{ const t=Date.parse(e.target.value+'Z'); if(!isNaN(t)){ jd=clamp(t/864e5+2440587.5,JD_MIN,JD_MAX); } };
+$('when').onchange=e=>{ const t=Date.parse(e.target.value+'Z'); if(!isNaN(t)){ jd=t/864e5+2440587.5; keepInRange(); } };
+function keepInRange(){ if(jd>=JD_MIN&&jd<JD_MAX) return; eclNote=jd<JD_MIN?'Dates start in 1800':'Dates stop at the end of the year 3000'; eclNoteEnd=performance.now()+5000; jd=clamp(jd,JD_MIN,JD_MAX-1/1440); }
 $('now').onclick=()=>{ jd=Date.now()/864e5+2440587.5; rateIx=1; rate=1; ownRate=true; setPaused(false); };
 $('orbits').onchange=e=>showOrbits=e.target.checked; $('names').onchange=e=>showNames=e.target.checked; $('top').onclick=()=>setTop(!isTop()); $('gravity').onchange=e=>setGrav(e.target.checked);
 function setGrav(v){ // turning it on up close: step back and up, so the dent is in view
@@ -1604,7 +1636,7 @@ const stats={fps:0,get auto(){return auto;},get scale(){return scale;},get size(
 function advance(dt){ // everything that moves, by dt real seconds
   const s=dt*CONFIG.speed; time+=s; stepFlares(s);
   const want=wantRate(); rate+=(want-rate)*(1-Math.exp(-dt*7)); if(Math.abs(want-rate)<Math.abs(want)*.002+(paused?RATES[Math.abs(rateIx)][0]*.02:0)+1e-3) rate=want;
-  jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ jd=clamp(jd,JD_MIN,JD_MAX); setPaused(true); }
+  jd+=rate*dt/86400; if(jd<JD_MIN||jd>JD_MAX){ keepInRange(); setPaused(true); }
   if(!still) spin+=clamp(rate/86400/25.38*2*Math.PI,-.12,.12)*dt; // the real 25-day turn, held back at high speeds so it stays watchable
   const aim=trueScale?1:0; if(scaleMix!==aim){ const o=homeDist(focus); scaleMix=still?aim:clamp(scaleMix+Math.sign(aim-scaleMix)*dt/2.2,0,1); place(); const q=homeDist(focus)/o; cam.dist*=q; cam.tdist*=q; cam.pan=mul(cam.pan,q); }
   orbitAlpha+=((showOrbits?1-.45*gravAlpha:0)-orbitAlpha)*(1-Math.exp(-dt*6)); gravAlpha+=((showGrav?1:0)-gravAlpha)*(1-Math.exp(-dt*5)); place(); if(!inAR) stepCamera(dt);
